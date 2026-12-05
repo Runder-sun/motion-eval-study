@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Motion Perception Study / 动作感知盲测研究</title>
+  <style>
+    :root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#17313a;background:#f2f5f3}
+    *{box-sizing:border-box}
+    main{max-width:1160px;margin:auto;padding:24px 16px}
+    header{border-bottom:1px solid #cad6d1;margin-bottom:20px;padding-bottom:10px}
+    h1{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.2;margin:6px 0 0}
+    h2{font-size:1.2rem;margin-top:0}
+    small{color:#49656a;letter-spacing:.04em}
+    section,.tile{background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:18px}
+    #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    video{width:100%;display:block;background:#e5ece9;border-radius:6px}
+    button,select,a.btn{font:inherit;padding:10px 15px;border:1px solid #9ab4ad;border-radius:8px;background:#fff;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    button,a.btn{cursor:pointer}
+    button.primary,a.btn.primary{background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .controls,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+    .scale{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+    fieldset{border:0;padding:0;margin:12px 0}
+    legend{font-weight:600;font-size:.95rem}
+    .scale label{border:1px solid #d5e1dc;border-radius:6px;padding:5px 9px;cursor:pointer;user-select:none}
+    .scale label:has(input:checked){background:#e6f4f1;border-color:#075b55;font-weight:600}
+    footer{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+    progress{width:100%;height:12px;accent-color:#075b55;margin-bottom:10px}
+    .notice{background:#f4faf8;border:1px solid #bfe0d8;border-radius:8px;padding:12px 14px;margin:12px 0}
+    textarea.codebox{width:100%;min-height:84px;font:12px/1.4 ui-monospace,monospace;padding:10px;border:1px solid #cbd9d3;border-radius:8px;background:#f8fbfa;color:#27444c}
+    [hidden]{display:none!important}
+    @media(max-width:640px){#grid{grid-template-columns:1fr}section,.tile{padding:12px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <small>RESEARCH STUDY / 学术盲测</small>
+    <h1>Motion Perception Study / 动作感知评价实验</h1>
+  </header>
+
+  <section id="welcome">
+    <h2>Welcome / 欢迎参与</h2>
+    <p>Compare anonymous 3D human motion clips and rate what you actually see. All clips are randomized and anonymized; participation is voluntary and no name or personal identity is required. Expected duration: ~5–8 minutes (18 questions).</p>
+    <p>请比较匿名 3D 人体动作视频并根据真实观感打分。所有视频顺序与标签均已随机匿名处理，无需填写姓名，全程约 5–8 分钟（共 18 题）。</p>
+    <p>
+      <label>Background / 背景：
+        <select id="background">
+          <option value="">Select / 请选择</option>
+          <option value="motion">Motion / Graphics Researcher（动作或图形研究者）</option>
+          <option value="ai">AI / CV Researcher（人工智能或视觉研究者）</option>
+          <option value="general">General User（普通用户 / 非相关领域）</option>
+        </select>
+      </label>
+    </p>
+    <p><label><input type="checkbox" id="consent"> I consent to participate in this anonymous research study / 我知情并同意参与本匿名研究</label></p>
+    <button id="start" class="primary">Begin / 开始作答</button>
+    <p id="loadErr" role="alert" style="color:#a12828"></p>
+  </section>
+
+  <section id="study" hidden>
+    <progress id="progress"></progress>
+    <h2 id="position"></h2>
+    <p id="instructions"></p>
+    <div class="controls">
+      <button id="play">Play All / 全部播放</button>
+      <button id="pause">Pause / 暂停</button>
+      <button id="replay">Replay / 重播</button>
+      <button id="slow">Slow 0.5× / 慢放</button>
+    </div>
+    <div id="grid"></div>
+    <div id="preference"></div>
+    <footer>
+      <span id="timer" aria-live="polite"></span>
+      <button class="primary" id="next" disabled>Next / 下一题</button>
+    </footer>
+    <p id="error" role="alert" style="color:#a12828"></p>
+  </section>
+
+  <section id="done" hidden>
+    <h2>Almost Done / 最后一步：提交至飞书</h2>
+    <div class="notice">
+      <p><strong>请点击下方按钮打开已自动预填数据的飞书匿名表单，直接点击表单底部的「提交」即可完成上传（无需登录飞书，无需修改已填字段）。</strong></p>
+      <p>Click the button below to open the pre-filled Feishu anonymous form and press Submit at the bottom (no login required).</p>
+    </div>
+    <div class="actions">
+      <a id="feishuBtn" class="btn primary" target="_blank" rel="noopener noreferrer">Submit via Feishu Form / 打开飞书表单完成提交（已自动填好，无需登录）</a>
+      <button id="copyBtn" type="button">Copy Result Code / 复制结果代码</button>
+      <button id="downloadBtn" type="button">Download JSON Backup / 下载备份文件</button>
+    </div>
+    <p id="copyMsg" style="color:#075b55;font-weight:600"></p>
+    <details>
+      <summary>View encoded anonymous payload / 查看匿名编码结果（备用）</summary>
+      <textarea id="payloadBox" class="codebox" readonly></textarea>
+    </details>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const LABELS = ['A', 'B', 'C', 'D'];
+const DIMENSIONS = [
+  ['naturalness', 'Naturalness & smoothness / 自然流畅度'],
+  ['pose', 'Pose fidelity / 姿态贴合度'],
+  ['trajectory', 'Trajectory adherence / 轨迹贴合度'],
+  ['overall', 'Overall quality / 整体质量']
+];
+
+let studyConfig = null;
+let pid = '';
+let startedIso = '';
+let startedMs = 0;
+let questions = [];
+let index = 0;
+let answers = [];
+let watch = 0;
+let playing = false;
+let last = 0;
+let rate = 1;
+let finalExport = null;
+
+function randomHex(nBytes) {
+  const bytes = new Uint8Array(nBytes);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  const rnd = new Uint32Array(copy.length);
+  crypto.getRandomValues(rnd);
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = rnd[i] % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const videos = () => Array.from($('grid').querySelectorAll('video'));
+
+function makeScale(name, options) {
+  const div = document.createElement('div');
+  div.className = 'scale';
+  for (const [value, label] of options) {
+    const l = document.createElement('label');
+    const inp = document.createElement('input');
+    inp.type = 'radio';
+    inp.name = name;
+    inp.value = String(value);
+    inp.addEventListener('change', updateControls);
+    l.append(inp, document.createTextNode(' ' + label));
+    div.append(l);
+  }
+  return div;
+}
+
+function showQuestion() {
+  playing = false;
+  watch = 0;
+  rate = 1;
+  $('slow').textContent = 'Slow 0.5× / 慢放';
+  const q = questions[index];
+  $('progress').max = questions.length;
+  $('progress').value = index + 1;
+  $('position').textContent = (index + 1) + ' / ' + questions.length;
+  $('grid').replaceChildren();
+  $('preference').replaceChildren();
+  $('error').textContent = '';
+
+  $('instructions').textContent = q.t === 'r'
+    ? 'Rate each clip from 1 (poor) to 5 (excellent). Green curve: target path; faint poses: targets. / 为每段视频按 1（差）至 5（优秀）评分。绿色曲线为目标轨迹，淡色姿态为目标关键帧。'
+    : 'Which clip has better motion quality? / 哪个视频的动作质量更好？';
+
+  for (const entry of q.videos) {
+    const tile = document.createElement('article');
+    tile.className = 'tile';
+    const h = document.createElement('h2');
+    h.textContent = 'Clip ' + entry.label;
+    const v = document.createElement('video');
+    v.src = entry.u;
+    v.preload = 'auto';
+    v.muted = true;
+    v.playsInline = true;
+    v.addEventListener('ended', () => {
+      if (videos().every(x => x.ended)) playing = false;
+    });
+    tile.append(h, v);
+    if (q.t === 'r') {
+      for (const [key, title] of DIMENSIONS) {
+        const f = document.createElement('fieldset');
+        const lg = document.createElement('legend');
+        lg.textContent = title;
+        f.append(lg, makeScale(entry.label + '-' + key, [1, 2, 3, 4, 5].map(x => [x, String(x)])));
+        tile.append(f);
+      }
+    }
+    $('grid').append(tile);
+  }
+  if (q.t === 'p') {
+    $('preference').append(makeScale('preference', [
+      [-2, 'Strongly A / 明显更好 A'],
+      [-1, 'Slightly A / 略好 A'],
+      [0, 'Tie / 难分伯仲'],
+      [1, 'Slightly B / 略好 B'],
+      [2, 'Strongly B / 明显更好 B']
+    ]));
+  }
+  $('next').textContent = index === questions.length - 1 ? 'Finish / 完成并生成提交页' : 'Next / 下一题';
+  updateControls();
+}
+
+function updateControls() {
+  const groups = new Set(Array.from($('study').querySelectorAll('input[type=radio]')).map(i => i.name));
+  const selectedCount = $('study').querySelectorAll('input[type=radio]:checked').length;
+  $('timer').textContent = 'Watch / 观看: ' + Math.min(watch, 3).toFixed(1) + ' / 3.0 s';
+  $('next').disabled = watch < 3 || selectedCount !== groups.size;
+}
+
+setInterval(() => {
+  const t = performance.now();
+  if (playing && !document.hidden && videos().length && videos().every(v => !v.paused && !v.seeking && v.readyState >= 2)) {
+    watch += Math.min((t - last) / 1000, 0.25);
+    const vs = videos();
+    for (const v of vs.slice(1)) {
+      if (Math.abs(v.currentTime - vs[0].currentTime) > 0.12) {
+        v.currentTime = vs[0].currentTime;
+      }
+    }
+  }
+  last = t;
+  updateControls();
+}, 100);
+
+async function playAll(restart = false) {
+  const vs = videos();
+  const t = restart || vs.some(v => v.ended) ? 0 : vs[0].currentTime;
+  for (const v of vs) {
+    v.currentTime = t;
+    v.playbackRate = rate;
+  }
+  await Promise.all(vs.map(v => v.play()));
+  playing = true;
+  last = performance.now();
+}
+
+$('play').onclick = () => playAll(false).catch(e => $('error').textContent = e.message);
+$('replay').onclick = () => playAll(true).catch(e => $('error').textContent = e.message);
+$('pause').onclick = () => { playing = false; videos().forEach(v => v.pause()); };
+$('slow').onclick = () => {
+  rate = rate === 1 ? 0.5 : 1;
+  videos().forEach(v => v.playbackRate = rate);
+  $('slow').textContent = rate === 1 ? 'Slow 0.5× / 慢放' : 'Normal 1× / 正常';
+};
+
+$('start').onclick = async () => {
+  $('loadErr').textContent = '';
+  if (!$('consent').checked || !$('background').value) {
+    return alert('Please select background and consent first / 请先选择背景并勾选同意');
+  }
+  try {
+    if (!studyConfig) {
+      const resp = await fetch('study_public.json', { cache: 'no-store' });
+      if (!resp.ok) throw Error('Failed to load study configuration');
+      studyConfig = await resp.json();
+    }
+    pid = randomHex(16);
+    startedIso = new Date().toISOString();
+    startedMs = Date.now();
+    index = 0;
+    answers = [];
+    questions = shuffle(studyConfig.items).map(item => {
+      const shuffledClips = shuffle(item.v).map((clip, idx) => ({
+        label: LABELS[idx],
+        k: clip.k,
+        u: clip.u
+      }));
+      return { i: item.i, t: item.t, videos: shuffledClips };
+    });
+    $('welcome').hidden = true;
+    $('study').hidden = false;
+    showQuestion();
+  } catch (err) {
+    $('loadErr').textContent = err.message;
+  }
+};
+
+$('next').onclick = () => {
+  const q = questions[index];
+  const val = name => Number(document.querySelector('input[name="' + name + '"]:checked').value);
+  const watchStr = Math.max(3.0, watch).toFixed(1);
+  const clipKeys = q.videos.map(v => v.k).join(',');
+  let scoreToken = '';
+  if (q.t === 'r') {
+    scoreToken = q.videos.map(v => DIMENSIONS.map(([dim]) => String(val(v.label + '-' + dim))).join('')).join('');
+  } else {
+    scoreToken = String(val('preference'));
+  }
+  const token = q.i + ':' + watchStr + ':' + clipKeys + ':' + scoreToken;
+  videos().forEach(v => v.pause());
+  playing = false;
+  answers.push(token);
+  if (index + 1 < questions.length) {
+    index++;
+    showQuestion();
+    return;
+  }
+
+  const submittedIso = new Date().toISOString();
+  const durationSec = Math.max(1, Math.round((Date.now() - startedMs) / 1000));
+  const bg = $('background').value;
+  const payload = 'v1|' + startedIso + '|' + submittedIso + '|' + answers.join(';');
+  const baseUrl = studyConfig.feishu_form_url;
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  const prefillUrl = baseUrl
+    + sep + 'prefill_ParticipantID=' + encodeURIComponent(pid)
+    + '&prefill_Background=' + encodeURIComponent(bg)
+    + '&prefill_DurationSec=' + encodeURIComponent(String(durationSec))
+    + '&prefill_Payload=' + encodeURIComponent(payload);
+
+  finalExport = { pid, background: bg, duration_sec: durationSec, payload };
+  $('feishuBtn').href = prefillUrl;
+  $('payloadBox').value = JSON.stringify(finalExport, null, 2);
+  $('study').hidden = true;
+  $('done').hidden = false;
+};
+
+$('copyBtn').onclick = async () => {
+  if (!finalExport) return;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(finalExport));
+    $('copyMsg').textContent = 'Copied! / 已复制结果代码。';
+  } catch {
+    $('payloadBox').select();
+    document.execCommand('copy');
+    $('copyMsg').textContent = 'Selected result code; press Ctrl/Cmd+C. / 已选中结果代码，请复制。';
+  }
+};
+
+$('downloadBtn').onclick = () => {
+  if (!finalExport) return;
+  const blob = new Blob([JSON.stringify(finalExport, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = finalExport.pid + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script>
+</body>
+</html>
