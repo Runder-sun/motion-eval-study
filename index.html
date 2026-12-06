@@ -39,23 +39,24 @@
     .ref-card{background:#fff;border:1px solid #dbe6e2;border-radius:5px;padding:2px;text-align:center;cursor:zoom-in}
     .ref-card img{width:100%;height:70px;object-fit:contain;display:block;border-radius:3px;background:#fafbfa}
     .ref-card span{display:block;font-size:.69rem;color:#49656a;line-height:1.2;margin-top:1px}
-    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px;margin-bottom:8px}
-    .toolbar input[type=range]{flex:1;min-width:130px;accent-color:#075b55;cursor:pointer}
-    .timecode{font:600 .8rem ui-monospace,monospace;color:#27444c;min-width:86px;text-align:right}
-    .jump-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-    #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}
-    .tile{background:#fafcfb;border:1px solid #d8e4df;border-radius:10px;padding:8px 10px;position:relative;display:flex;flex-direction:column;align-items:center}
-    .clip-badge{align-self:flex-start;font-weight:700;font-size:.84rem;padding:2px 10px;border-radius:999px;background:#17313a;color:#fff;margin-bottom:5px}
-    .tile video{width:auto;max-width:100%;height:min(41vh,370px);aspect-ratio:1/1;display:block;background:#fff;border:1px solid #e3ebe7;border-radius:8px}
-    body.has-refs .tile video{height:min(36vh,330px)}
-    .pref-panel{background:#f7faf9;border:1px solid #d7e3de;border-radius:10px;padding:8px 12px}
-    .pref-hint{font-size:.79rem;color:#49656a;margin-bottom:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-    .pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
-    .pref-row + .pref-row{border-top:1px dashed #d7e3de;margin-top:2px;padding-top:6px}
-    .pref-label{font-weight:600;font-size:.86rem;min-width:250px}
-    .pref-label small{display:block;font-weight:400;font-size:.74rem;color:#49656a}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 10px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px;margin-bottom:7px}
+    .toolbar button{padding:5px 10px;font-size:.82rem}
+    .toolbar input[type=range]{flex:1;min-width:100px;accent-color:#075b55;cursor:pointer}
+    .timecode{font:600 .78rem ui-monospace,monospace;color:#27444c;min-width:78px;text-align:right}
+    .jump-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+    #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:7px}
+    .tile{background:#fafcfb;border:1px solid #d8e4df;border-radius:10px;padding:6px 10px;position:relative;display:flex;flex-direction:column;align-items:center}
+    .clip-badge{align-self:flex-start;font-weight:700;font-size:.8rem;padding:2px 9px;border-radius:999px;background:#17313a;color:#fff;margin-bottom:4px}
+    .tile video{width:auto;max-width:100%;height:min(38vh,340px);aspect-ratio:1/1;display:block;background:#fff;border:1px solid #e3ebe7;border-radius:8px}
+    body.has-refs .tile video{height:min(34vh,310px)}
+    .pref-panel{background:#f7faf9;border:1px solid #d7e3de;border-radius:10px;padding:6px 12px}
+    .pref-hint{font-size:.76rem;color:#49656a;margin-bottom:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0}
+    .pref-row + .pref-row{border-top:1px dashed #d7e3de;margin-top:2px;padding-top:5px}
+    .pref-label{font-weight:600;font-size:.83rem;width:300px;flex-shrink:0}
+    .pref-label small{display:block;font-weight:400;font-size:.72rem;color:#49656a;line-height:1.25}
     .scale{display:flex;flex:1;gap:6px;justify-content:flex-end}
-    .scale label{flex:1;max-width:146px;text-align:center;border:1px solid #c9d9d3;background:#fff;border-radius:7px;padding:5px 6px;font-size:.8rem;cursor:pointer;user-select:none;transition:all .12s}
+    .scale label{flex:1;min-width:0;text-align:center;border:1px solid #c9d9d3;background:#fff;border-radius:7px;padding:4px 5px;font-size:.76rem;line-height:1.2;cursor:pointer;user-select:none;transition:all .12s;display:flex;flex-direction:column;align-items:center;justify-content:center}
     .scale label:hover{border-color:#075b55;background:#f0f8f6}
     .scale label:has(input:checked){background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
     .scale input{position:absolute;opacity:0;pointer-events:none}
@@ -70,7 +71,7 @@
     [hidden]{display:none!important}
     @media(max-width:920px){
       .context-row,.pref-row{flex-direction:column;align-items:stretch}
-      .pref-label{min-width:0}
+      .pref-label{width:auto;min-width:0}
       .scale{justify-content:stretch}
       .tile video,body.has-refs .tile video{height:auto;width:100%;max-height:42vh}
     }
@@ -198,11 +199,11 @@
 const $ = id => document.getElementById(id);
 const LABELS = ['A', 'B'];
 const SCALE_OPTS = [
-  [-2, 'Strongly A / 明显选 A'],
-  [-1, 'Slightly A / 略选 A'],
-  [0, 'Tie / 难分伯仲'],
-  [1, 'Slightly B / 略选 B'],
-  [2, 'Strongly B / 明显选 B']
+  [-2, 'Strongly A', '明显选 A'],
+  [-1, 'Slightly A', '略选 A'],
+  [0, 'Tie', '难分伯仲'],
+  [1, 'Slightly B', '略选 B'],
+  [2, 'Strongly B', '明显选 B']
 ];
 
 const BLOCK_INFO = {
@@ -277,14 +278,18 @@ function makePrefRow(critKey) {
 
   const scale = document.createElement('div');
   scale.className = 'scale';
-  for (const [val, text] of SCALE_OPTS) {
+  for (const [val, enText, zhText] of SCALE_OPTS) {
     const l = document.createElement('label');
     const inp = document.createElement('input');
     inp.type = 'radio';
     inp.name = 'pref-' + critKey;
     inp.value = String(val);
     inp.addEventListener('change', updateControls);
-    l.append(inp, document.createTextNode(text));
+    const spEn = document.createElement('span');
+    spEn.textContent = enText;
+    const spZh = document.createElement('span');
+    spZh.textContent = zhText;
+    l.append(inp, spEn, spZh);
     scale.append(l);
   }
   row.append(lbl, scale);
