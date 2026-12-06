@@ -5,71 +5,99 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Motion Perception Study / 动作感知盲测研究</title>
   <style>
-    :root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#17313a;background:#f2f5f3}
+    :root{font:15px/1.45 system-ui,-apple-system,sans-serif;color:#17313a;background:#f2f5f3}
     *{box-sizing:border-box}
-    main{max-width:1180px;margin:auto;padding:24px 16px}
-    header{border-bottom:1px solid #cad6d1;margin-bottom:20px;padding-bottom:10px}
-    h1{font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.2;margin:6px 0 0}
-    h2{font-size:1.15rem;margin-top:0}
-    small{color:#49656a;letter-spacing:.04em}
-    section,.tile{background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:18px}
-    #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    video{width:100%;display:block;background:#ffffff;border:1px solid #e3ebe7;border-radius:8px}
-    button,select,a.btn{font:inherit;padding:8px 14px;border:1px solid #9ab4ad;border-radius:8px;background:#fff;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    body{margin:0}
+    main{max-width:1240px;margin:auto;padding:12px 16px}
+    header{border-bottom:1px solid #cad6d1;margin-bottom:14px;padding-bottom:8px}
+    body.in-study header{display:none}
+    h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;margin:4px 0 0}
+    h2{font-size:1.15rem;margin:0 0 8px}
+    small{color:#49656a;letter-spacing:.03em}
+    .card{background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:16px}
+    .cockpit{background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:10px 14px}
+    button,select,a.btn{font:inherit;padding:7px 13px;border:1px solid #9ab4ad;border-radius:8px;background:#fff;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
     button,a.btn{cursor:pointer}
     button.primary,a.btn.primary{background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
-    button.chip{padding:4px 10px;font-size:.82rem;border-radius:999px;background:#f4faf8;border-color:#9fc9be}
-    button.chip:hover{background:#e2f3ee;border-color:#075b55}
+    button.chip{padding:3px 9px;font-size:.78rem;border-radius:999px;background:#f4faf8;border-color:#9fc9be}
+    button.chip:hover{background:#dff2ec;border-color:#075b55}
     button:disabled{opacity:.45;cursor:not-allowed}
-    .controls,.actions,.jump-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
-    .scrubber-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:8px 12px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px}
-    .scrubber-row input[type=range]{flex:1;accent-color:#075b55;cursor:pointer}
-    .timecode{font:600 .85rem ui-monospace,monospace;color:#27444c;min-width:96px;text-align:right}
-    .scale{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-    fieldset{border:0;padding:0;margin:12px 0}
-    legend{font-weight:600;font-size:.95rem}
-    .scale label{border:1px solid #d5e1dc;border-radius:6px;padding:5px 9px;cursor:pointer;user-select:none}
-    .scale label:has(input:checked){background:#e6f4f1;border-color:#075b55;font-weight:600}
-    footer{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
-    progress{width:100%;height:12px;accent-color:#075b55;margin-bottom:10px}
-    .notice{background:#f4faf8;border:1px solid #bfe0d8;border-radius:8px;padding:12px 14px;margin:12px 0}
-    .prompt-card{background:#f5faf8;border-left:4px solid #075b55;border-radius:8px;padding:12px 14px;margin:10px 0}
-    .prompt-en{font-weight:700;font-size:1.03rem;color:#112930}
-    .prompt-zh{color:#35565d;margin-top:3px;font-size:.96rem}
-    .legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;font-size:.84rem}
-    .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#f4f7f6;border:1px solid #d6e2dd}
-    .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+    .top-bar{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+    .top-bar progress{flex:1;min-width:140px;height:9px;accent-color:#075b55;margin:0}
+    .step-label{font-weight:700;font-size:.92rem;white-space:nowrap}
+    .legend-inline{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#f4f7f6;border:1px solid #d6e2dd;white-space:nowrap}
+    .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
     .dot-green{background:#0a8f61}.dot-amber{background:#d97706}.dot-violet{background:#6d28d9}
+    .context-row{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
+    .prompt-card{flex:1;background:#f5faf8;border-left:4px solid #075b55;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
+    .prompt-en{font-weight:700;font-size:.95rem;color:#112930;line-height:1.3}
+    .prompt-zh{color:#35565d;font-size:.86rem;margin-top:2px;line-height:1.3}
+    .ref-wrap{flex:1.65;background:#f8fbfa;border:1px solid #d5e1dc;border-radius:8px;padding:6px 8px}
+    .ref-title{font-weight:700;font-size:.76rem;color:#35565d;margin-bottom:4px;display:flex;justify-content:space-between}
+    .ref-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .ref-card{background:#fff;border:1px solid #dbe6e2;border-radius:5px;padding:2px;text-align:center;cursor:zoom-in}
+    .ref-card img{width:100%;height:70px;object-fit:contain;display:block;border-radius:3px;background:#fafbfa}
+    .ref-card span{display:block;font-size:.69rem;color:#49656a;line-height:1.2;margin-top:1px}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px;margin-bottom:8px}
+    .toolbar input[type=range]{flex:1;min-width:130px;accent-color:#075b55;cursor:pointer}
+    .timecode{font:600 .8rem ui-monospace,monospace;color:#27444c;min-width:86px;text-align:right}
+    .jump-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+    #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}
+    .tile{background:#fafcfb;border:1px solid #d8e4df;border-radius:10px;padding:8px 10px;position:relative;display:flex;flex-direction:column;align-items:center}
+    .clip-badge{align-self:flex-start;font-weight:700;font-size:.84rem;padding:2px 10px;border-radius:999px;background:#17313a;color:#fff;margin-bottom:5px}
+    .tile video{width:auto;max-width:100%;height:min(41vh,370px);aspect-ratio:1/1;display:block;background:#fff;border:1px solid #e3ebe7;border-radius:8px}
+    body.has-refs .tile video{height:min(36vh,330px)}
+    .pref-panel{background:#f7faf9;border:1px solid #d7e3de;border-radius:10px;padding:8px 12px}
+    .pref-hint{font-size:.79rem;color:#49656a;margin-bottom:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+    .pref-row + .pref-row{border-top:1px dashed #d7e3de;margin-top:2px;padding-top:6px}
+    .pref-label{font-weight:600;font-size:.86rem;min-width:250px}
+    .pref-label small{display:block;font-weight:400;font-size:.74rem;color:#49656a}
+    .scale{display:flex;flex:1;gap:6px;justify-content:flex-end}
+    .scale label{flex:1;max-width:146px;text-align:center;border:1px solid #c9d9d3;background:#fff;border-radius:7px;padding:5px 6px;font-size:.8rem;cursor:pointer;user-select:none;transition:all .12s}
+    .scale label:hover{border-color:#075b55;background:#f0f8f6}
+    .scale label:has(input:checked){background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
+    .scale input{position:absolute;opacity:0;pointer-events:none}
+    footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px}
     .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-    .guide-item{background:#f8fbfa;border:1px solid #dce8e3;border-radius:8px;padding:10px 12px;font-size:.92rem}
-    .ref-wrap{margin:10px 0 14px;padding:12px;background:#f8fbfa;border:1px solid #d5e1dc;border-radius:10px}
-    .ref-title{font-weight:700;font-size:.93rem;margin-bottom:8px;color:#17313a}
-    .ref-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-    .ref-card{background:#fff;border:1px solid #dbe6e2;border-radius:6px;padding:4px;text-align:center}
-    .ref-card img{width:100%;height:118px;object-fit:contain;display:block;border-radius:4px;background:#fafbfa}
-    .ref-card span{display:block;font-size:.76rem;color:#49656a;margin-top:3px}
+    .guide-item{background:#f8fbfa;border:1px solid #dce8e3;border-radius:8px;padding:10px 12px;font-size:.9rem}
+    .notice{background:#f4faf8;border:1px solid #bfe0d8;border-radius:8px;padding:12px 14px;margin:12px 0}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
     textarea.codebox{width:100%;min-height:84px;font:12px/1.4 ui-monospace,monospace;padding:10px;border:1px solid #cbd9d3;border-radius:8px;background:#f8fbfa;color:#27444c}
+    .modal{position:fixed;inset:0;background:rgba(15,28,33,.76);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+    .modal img{max-width:92vw;max-height:86vh;border-radius:10px;background:#fff;padding:6px}
     [hidden]{display:none!important}
-    @media(max-width:720px){#grid,.guide-grid{grid-template-columns:1fr}.ref-grid{grid-template-columns:repeat(3,minmax(0,1fr))}section,.tile{padding:12px}}
+    @media(max-width:920px){
+      .context-row,.pref-row{flex-direction:column;align-items:stretch}
+      .pref-label{min-width:0}
+      .scale{justify-content:stretch}
+      .tile video,body.has-refs .tile video{height:auto;width:100%;max-height:42vh}
+    }
+    @media(max-width:640px){
+      #grid,.guide-grid{grid-template-columns:1fr}
+      .ref-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .scale{flex-wrap:wrap}
+    }
   </style>
 </head>
 <body>
 <main>
   <header>
     <small>RESEARCH STUDY / 学术盲测</small>
-    <h1>Motion Perception Study / 动作感知评价实验</h1>
+    <h1>Motion Perception Study / 动作感知 A/B 对比实验</h1>
   </header>
 
-  <section id="welcome">
+  <section id="welcome" class="card">
     <h2>Welcome / 欢迎参与</h2>
-    <p>Compare anonymous 3D human motion clips generated for the same text prompt (and reference images on visual tasks), then rate what you actually see. All clips are randomized and anonymized; participation is voluntary and no identity is required (~6–10 minutes, 18 questions).</p>
-    <p>请根据每题给定的<strong>动作文字描述</strong>（以及部分题目提供的<strong>5 张参考图片</strong>），对比匿名 3D 人体动作视频并打分。所有方法顺序已随机匿名处理，无需登录或姓名，全程约 6–10 分钟（共 18 题）。</p>
+    <p>This study uses a simple <strong>side-by-side A/B comparison</strong> (17 quick pairs across 3 short sections, ~4–5 minutes). For each pair, watch Clip A and Clip B side-by-side and choose which motion looks better. No identity or login is required.</p>
+    <p>本盲测采用简洁的<strong>左右视频两两对比（A/B 偏好选择）</strong>，共 3 个小节、17 题，全程仅需约 4–5 分钟。每题只需同时观看左右两段视频并选出表现更好的一方，无需登录或填写个人身份信息。</p>
 
     <div class="guide-grid">
-      <div class="guide-item"><span class="dot dot-green"></span> <strong>Green Path &amp; Rings / 绿色地面轨迹与圆环</strong><br>Target walking path &amp; key positions on the floor.<br>人物在地面上应沿绿色路径移动并经过关键圆环。</div>
-      <div class="guide-item"><span class="dot dot-amber"></span> <strong>Orange Pose &amp; Badge / 橙色目标骨架与左上角标签</strong><br>Shows the target pose for that moment (<code>TARGET POSE</code>). Judge both pose match and smooth transition without snapping.<br>关键时刻会出现半透明橙色目标姿势及「TARGET POSE」角标，请判断人物是否摆出相近姿势且过渡自然、无突然瞬移。</div>
-      <div class="guide-item"><strong>🖼️ Reference Images / 上方参考图（部分题目）</strong><br>5 chronological pose snapshots (some synthetic views use black occlusion boxes).<br>部分题目上方会展示 5 张按时间排列的参考图，请判断动作是否还原了这些姿势。</div>
-      <div class="guide-item"><span class="dot dot-violet"></span> <strong>Purple Transition Seam / 紫色衔接点（长视频）</strong><br>Marks stitch points (<code>TRANSITION SEAM</code>) in long sequences—judge smoothness across seams.<br>长视频中的紫色圆环与「TRANSITION SEAM」标示分段衔接处，请重点观察过渡是否流畅。</div>
+      <div class="guide-item"><span class="dot dot-green"></span> <strong>Green Path &amp; Rings / 绿色地面轨迹与圆环</strong><br>Target path &amp; checkpoints on the floor.<br>人物应沿绿色轨迹移动并经过关键圆环。</div>
+      <div class="guide-item"><span class="dot dot-amber"></span> <strong>Orange Pose &amp; Badge / 橙色目标骨架与角标</strong><br>Shows the target pose (<code>TARGET POSE</code>) at key moments—compare pose match and smooth transition without sudden snapping.<br>关键时刻会出现橙色目标姿势及「TARGET POSE」角标，请判断动作是否贴合且自然无突变。</div>
+      <div class="guide-item"><strong>🖼️ Reference Images / 参考姿势图（第 2 节）</strong><br>5 chronological target snapshots (some synthetic views contain black occlusion boxes). Click any thumbnail to zoom.<br>第 2 节上方展示 5 张按时间排列的参考图（点击可放大）。</div>
+      <div class="guide-item"><span class="dot dot-violet"></span> <strong>Purple Transition Seam / 紫色衔接处（第 3 节长视频）</strong><br>Marks stitch points (<code>TRANSITION SEAM</code>). Use the Seam jump buttons to inspect transitions directly.<br>标示长动作分段衔接位置，可点击快捷按钮直接跳到衔接处对比。</div>
     </div>
 
     <p>
@@ -87,41 +115,63 @@
     <p id="loadErr" role="alert" style="color:#a12828"></p>
   </section>
 
-  <section id="study" hidden>
-    <progress id="progress"></progress>
-    <h2 id="position"></h2>
-    <div id="promptBox" class="prompt-card"></div>
-    <div id="refWrap" class="ref-wrap" hidden>
-      <div class="ref-title">Reference Keyframe Images (chronological) / 按时间顺序的关键参考图</div>
-      <div id="refGrid" class="ref-grid"></div>
-    </div>
-    <p id="instructions"></p>
-    <div class="legend-bar">
-      <span class="pill"><span class="dot dot-green"></span> Green path: target trajectory / 绿色轨迹：目标路径</span>
-      <span class="pill"><span class="dot dot-amber"></span> Orange skeleton + badge: target pose at keyframe / 橙色骨架与角标：关键帧目标姿势</span>
-      <span class="pill" id="seamLegend" hidden><span class="dot dot-violet"></span> Purple ring + badge: segment seam / 紫色圆环与角标：拼接衔接处</span>
-    </div>
-    <div class="controls">
-      <button id="play" class="primary">Play All / 全部播放</button>
-      <button id="pause">Pause / 暂停</button>
-      <button id="replay">Replay / 重播</button>
-      <button id="slow">Slow 0.5× / 慢放</button>
-    </div>
-    <div class="scrubber-row">
-      <input type="range" id="scrubber" min="0" max="1" step="0.01" value="0" aria-label="Synchronized timeline">
-      <span id="timecode" class="timecode">0.0s / 0.0s</span>
-    </div>
-    <div id="jumpBar" class="jump-bar" hidden></div>
-    <div id="grid"></div>
-    <div id="preference"></div>
-    <footer>
-      <span id="timer" aria-live="polite"></span>
-      <button class="primary" id="next" disabled>Next / 下一题</button>
-    </footer>
-    <p id="error" role="alert" style="color:#a12828"></p>
+  <section id="sectionIntro" class="card" hidden>
+    <small id="secBadge"></small>
+    <h2 id="secTitle"></h2>
+    <p id="secDescEn"></p>
+    <p id="secDescZh"></p>
+    <button id="secContinue" class="primary">Start Section / 开始本节</button>
   </section>
 
-  <section id="done" hidden>
+  <section id="study" class="cockpit" hidden>
+    <div class="top-bar">
+      <span id="position" class="step-label"></span>
+      <progress id="progress"></progress>
+      <div class="legend-inline">
+        <span class="pill"><span class="dot dot-green"></span> Path / 轨迹</span>
+        <span class="pill"><span class="dot dot-amber"></span> TARGET POSE / 目标姿态</span>
+        <span id="seamLegend" class="pill" hidden><span class="dot dot-violet"></span> TRANSITION SEAM / 衔接处</span>
+      </div>
+    </div>
+
+    <div class="context-row">
+      <div id="promptBox" class="prompt-card"></div>
+      <div id="refWrap" class="ref-wrap" hidden>
+        <div class="ref-title">
+          <span>Reference Keyframes / 参考姿势（点击图片可放大）</span>
+          <span>Pose 1 → Pose 5</span>
+        </div>
+        <div id="refGrid" class="ref-grid"></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="playToggle" type="button" class="primary">❚❚ Pause / 暂停 (Space)</button>
+      <button id="replay" type="button">↺ Replay / 重播</button>
+      <button id="slow" type="button">0.5×</button>
+      <input type="range" id="scrubber" min="0" max="1" step="0.01" value="0" aria-label="Synchronized timeline">
+      <span id="timecode" class="timecode">0.0s / 0.0s</span>
+      <div id="jumpBar" class="jump-bar" hidden></div>
+    </div>
+
+    <div id="grid"></div>
+
+    <div class="pref-panel">
+      <div class="pref-hint">
+        <span id="taskHint"></span>
+        <span>快捷键：Space 播放/暂停 · R 重播</span>
+      </div>
+      <div id="preference"></div>
+    </div>
+
+    <footer>
+      <span id="timer" aria-live="polite" style="font-size:.85rem;color:#49656a"></span>
+      <button class="primary" id="next" disabled>Next / 下一题</button>
+    </footer>
+    <p id="error" role="alert" style="color:#a12828;margin:4px 0 0"></p>
+  </section>
+
+  <section id="done" class="card" hidden>
     <h2>Almost Done / 最后一步：提交至飞书</h2>
     <div class="notice">
       <p><strong>请点击下方按钮打开已自动预填数据的飞书匿名表单，直接点击表单底部的「提交」即可完成上传（无需登录飞书，无需修改已填字段）。</strong></p>
@@ -139,21 +189,47 @@
     </details>
   </section>
 </main>
+
+<div id="imgModal" class="modal" hidden>
+  <img id="modalImg" alt="Zoomed reference pose">
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
-const LABELS = ['A', 'B', 'C', 'D'];
-const DIMENSIONS = [
-  ['naturalness', 'Naturalness & smoothness / 自然流畅度'],
-  ['pose', 'Pose fidelity / 姿态贴合度'],
-  ['trajectory', 'Trajectory adherence / 轨迹贴合度'],
-  ['overall', 'Overall quality / 整体质量']
+const LABELS = ['A', 'B'];
+const SCALE_OPTS = [
+  [-2, 'Strongly A / 明显选 A'],
+  [-1, 'Slightly A / 略选 A'],
+  [0, 'Tie / 难分伯仲'],
+  [1, 'Slightly B / 略选 B'],
+  [2, 'Strongly B / 明显选 B']
 ];
 
-const INSTRUCTIONS = {
-  pose_traj: 'Rate each clip (1–5). Judge whether the motion matches the prompt, follows the green path, hits the orange TARGET POSE cleanly, and moves smoothly without sudden snaps. / 请为每段视频打 1–5 分：重点观察动作是否符合文本描述、沿绿色轨迹行走、贴合橙色目标姿势，且衔接流畅无突然抽搐。',
-  img_pose: 'Rate each clip (1–5). Judge how well the motion matches the prompt and the 5 reference images above while staying smooth and natural. / 请为每段视频打 1–5 分：重点观察动作是否准确还原文本及上方 5 张参考图中的姿势，且自然流畅无抖动。',
-  pair_long: 'Compare Clip A vs Clip B on this long sequence, focusing closely on the purple TRANSITION SEAM intervals. If both look nearly identical, choose Tie. / 请对比 A 与 B 两段长动作，重点关注紫色「TRANSITION SEAM」拼接处过渡是否顺滑（若两段几乎看不出差异，请选择 Tie）。',
-  pair: 'Compare Clip A vs Clip B overall (motion quality, prompt & target adherence). If both look nearly identical, choose Tie. / 请对比 A 与 B 的整体动作自然度与描述贴合度（若两段几乎一致，请选择 Tie）。'
+const BLOCK_INFO = {
+  1: {
+    badge: 'SECTION 1 OF 3 · 6 PAIRS',
+    title: 'Section 1: Text + Path & Keyframe Pose Control / 第 1 节：轨迹与目标姿态控制',
+    en: 'Watch Clip A and Clip B side by side. Judge which character moves more naturally without snapping, and follows the prompt, green path, and orange TARGET POSE better.',
+    zh: '请左右对比两段视频：主要比较哪一段动作更自然流畅（关键帧不突变、不脚滑），以及哪一段更符合文字描述、绿色轨迹与橙色目标姿态。'
+  },
+  2: {
+    badge: 'SECTION 2 OF 3 · 6 PAIRS',
+    title: 'Section 2: Reference Image Guided Motion / 第 2 节：参考图像驱动动作',
+    en: 'Each question displays 5 chronological reference images above the videos. Judge which clip stays smoother while better matching those 5 poses and the text prompt.',
+    zh: '本节每题上方会给出 5 张按时间排列的参考图。请对比哪段视频更平滑自然，同时动作姿势更还原上方 5 张参考图与文字描述。'
+  },
+  3: {
+    badge: 'SECTION 3 OF 3 · 5 PAIRS',
+    title: 'Section 3: Motion Stability & Long-Sequence Transitions / 第 3 节：整体稳定性与长动作衔接',
+    en: 'Compare Clip A and Clip B on overall naturalness and seam smoothness. For long clips with purple TRANSITION SEAM badges, use the Seam jump chips to jump directly to transition points.',
+    zh: '最后一节共 5 题，只需对比哪个视频整体更自然合理、无明显坏帧或拼接断层（长视频可点「Seam」按钮直接跳到衔接处对比）。'
+  }
+};
+
+const CRITERIA_INFO = {
+  naturalness: ['Naturalness & Smoothness / 流畅自然度', 'No jitter, sudden snaps, or foot sliding / 无抖动、无突变、无明显滑步'],
+  fidelity: ['Goal & Prompt Fidelity / 目标贴合度', 'Matches prompt, green path & orange pose or ref images / 贴合描述、路径与目标姿势或参考图'],
+  overall: ['Overall Motion Quality / 整体动作质量与衔接', 'Natural motion, prompt match, and smooth seams / 整体自然流畅且衔接顺滑']
 };
 
 let studyConfig = null;
@@ -162,6 +238,7 @@ let startedIso = '';
 let startedMs = 0;
 let questions = [];
 let index = 0;
+let lastBlockSeen = 0;
 let answers = [];
 let watch = 0;
 let playing = false;
@@ -188,33 +265,34 @@ function shuffle(arr) {
 
 const videos = () => Array.from($('grid').querySelectorAll('video'));
 
-function makeScale(name, options) {
-  const div = document.createElement('div');
-  div.className = 'scale';
-  for (const [value, label] of options) {
+function makePrefRow(critKey) {
+  const [title, sub] = CRITERIA_INFO[critKey];
+  const row = document.createElement('div');
+  row.className = 'pref-row';
+  const lbl = document.createElement('div');
+  lbl.className = 'pref-label';
+  const sm = document.createElement('small');
+  sm.textContent = sub;
+  lbl.append(document.createTextNode(title), sm);
+
+  const scale = document.createElement('div');
+  scale.className = 'scale';
+  for (const [val, text] of SCALE_OPTS) {
     const l = document.createElement('label');
     const inp = document.createElement('input');
     inp.type = 'radio';
-    inp.name = name;
-    inp.value = String(value);
+    inp.name = 'pref-' + critKey;
+    inp.value = String(val);
     inp.addEventListener('change', updateControls);
-    l.append(inp, document.createTextNode(' ' + label));
-    div.append(l);
+    l.append(inp, document.createTextNode(text));
+    scale.append(l);
   }
-  return div;
+  row.append(lbl, scale);
+  return row;
 }
 
-function seekAll(targetSec) {
-  playing = false;
-  for (const v of videos()) {
-    v.pause();
-    if (Number.isFinite(v.duration) && v.duration > 0) {
-      v.currentTime = Math.max(0, Math.min(v.duration - 0.01, targetSec));
-    } else {
-      v.currentTime = Math.max(0, targetSec);
-    }
-  }
-  syncTimelineUi();
+function updatePlayBtn() {
+  $('playToggle').textContent = playing ? '❚❚ Pause / 暂停 (Space)' : '▶ Play / 播放 (Space)';
 }
 
 function syncTimelineUi() {
@@ -227,15 +305,75 @@ function syncTimelineUi() {
   $('timecode').textContent = cur.toFixed(1) + 's / ' + dur.toFixed(1) + 's';
 }
 
+function seekAll(targetSec, resumePlay = false) {
+  const vs = videos();
+  for (const v of vs) {
+    v.pause();
+    if (Number.isFinite(v.duration) && v.duration > 0) {
+      v.currentTime = Math.max(0, Math.min(v.duration - 0.02, targetSec));
+    } else {
+      v.currentTime = Math.max(0, targetSec);
+    }
+  }
+  playing = false;
+  updatePlayBtn();
+  syncTimelineUi();
+  if (resumePlay) {
+    playAll(false).catch(() => {});
+  }
+}
+
+async function playAll(restart = false) {
+  const vs = videos();
+  if (!vs.length) return;
+  const t = restart ? 0 : vs[0].currentTime;
+  for (const v of vs) {
+    if (restart) v.currentTime = 0;
+    else if (Math.abs(v.currentTime - t) > 0.12) v.currentTime = t;
+    v.playbackRate = rate;
+  }
+  await Promise.all(vs.map(v => v.play()));
+  playing = true;
+  last = performance.now();
+  updatePlayBtn();
+}
+
+function showSectionIntro(blockNum) {
+  const info = BLOCK_INFO[blockNum];
+  document.body.classList.remove('in-study', 'has-refs');
+  $('study').hidden = true;
+  $('sectionIntro').hidden = false;
+  $('secBadge').textContent = info.badge;
+  $('secTitle').textContent = info.title;
+  $('secDescEn').textContent = info.en;
+  $('secDescZh').textContent = info.zh;
+}
+
 function showQuestion() {
+  const q = questions[index];
+  if (q.b !== lastBlockSeen) {
+    lastBlockSeen = q.b;
+    showSectionIntro(q.b);
+    return;
+  }
+  renderActiveQuestion();
+}
+
+function renderActiveQuestion() {
+  const q = questions[index];
+  document.body.classList.add('in-study');
+  document.body.classList.toggle('has-refs', Boolean(q.imgs && q.imgs.length));
+  $('sectionIntro').hidden = true;
+  $('study').hidden = false;
   playing = false;
   watch = 0;
   rate = 1;
-  $('slow').textContent = 'Slow 0.5× / 慢放';
-  const q = questions[index];
+  $('slow').textContent = '0.5×';
+  updatePlayBtn();
+
   $('progress').max = questions.length;
   $('progress').value = index + 1;
-  $('position').textContent = (index + 1) + ' / ' + questions.length;
+  $('position').textContent = 'Section ' + q.b + '/3 · Pair ' + (index + 1) + ' / ' + questions.length;
   $('grid').replaceChildren();
   $('preference').replaceChildren();
   $('error').textContent = '';
@@ -255,6 +393,7 @@ function showQuestion() {
     q.imgs.forEach((src, i) => {
       const card = document.createElement('div');
       card.className = 'ref-card';
+      card.onclick = () => { $('modalImg').src = src; $('imgModal').hidden = false; };
       const img = document.createElement('img');
       img.src = src;
       img.alt = 'Reference pose ' + (i + 1);
@@ -270,20 +409,26 @@ function showQuestion() {
   }
 
   $('seamLegend').hidden = q.m !== 'pair_long';
-  $('instructions').textContent = INSTRUCTIONS[q.m] || INSTRUCTIONS.pair;
+  $('taskHint').textContent = q.m === 'pair_long'
+    ? 'Click Seam chips above to play directly across transition points / 点击 Seam 按钮直接定位到衔接处播放'
+    : q.c === 2
+      ? 'Compare Clip A vs Clip B on both dimensions below / 请分别对比两个维度选择倾向'
+      : 'Compare overall motion naturalness and prompt fidelity / 请选择整体表现更好的一方';
 
   $('jumpBar').replaceChildren();
   if (q.kft && q.kft.length) {
     $('jumpBar').hidden = false;
-    const lbl = document.createElement('small');
-    lbl.textContent = q.m === 'pair_long' ? 'Jump to seam / 跳转衔接处：' : 'Jump to target pose / 跳转关键帧：';
-    $('jumpBar').append(lbl);
     q.kft.forEach((tSec, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
-      btn.textContent = (q.m === 'pair_long' ? 'Seam ' : 'KF ') + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
-      btn.onclick = () => seekAll(tSec);
+      if (q.m === 'pair_long') {
+        btn.textContent = 'Seam ' + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
+        btn.onclick = () => seekAll(Math.max(0, tSec - 1.2), true);
+      } else {
+        btn.textContent = 'KF ' + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
+        btn.onclick = () => seekAll(tSec, false);
+      }
       $('jumpBar').append(btn);
     });
   } else {
@@ -293,48 +438,36 @@ function showQuestion() {
   for (const entry of q.videos) {
     const tile = document.createElement('article');
     tile.className = 'tile';
-    const h = document.createElement('h2');
-    h.textContent = 'Clip ' + entry.label;
+    const badge = document.createElement('span');
+    badge.className = 'clip-badge';
+    badge.textContent = 'Clip ' + entry.label;
     const v = document.createElement('video');
     v.src = entry.u;
     v.preload = 'auto';
     v.muted = true;
+    v.loop = true;
     v.playsInline = true;
     v.addEventListener('loadedmetadata', syncTimelineUi);
-    v.addEventListener('ended', () => {
-      if (videos().every(x => x.ended)) playing = false;
-    });
-    tile.append(h, v);
-    if (q.t === 'r') {
-      for (const [key, title] of DIMENSIONS) {
-        const f = document.createElement('fieldset');
-        const lg = document.createElement('legend');
-        lg.textContent = title;
-        f.append(lg, makeScale(entry.label + '-' + key, [1, 2, 3, 4, 5].map(x => [x, String(x)])));
-        tile.append(f);
-      }
-    }
+    tile.append(badge, v);
     $('grid').append(tile);
   }
-  if (q.t === 'p') {
-    $('preference').append(makeScale('preference', [
-      [-2, 'Strongly A / 明显更好 A'],
-      [-1, 'Slightly A / 略好 A'],
-      [0, 'Tie / 难分伯仲'],
-      [1, 'Slightly B / 略好 B'],
-      [2, 'Strongly B / 明显更好 B']
-    ]));
+
+  const crits = q.c === 2 ? ['naturalness', 'fidelity'] : ['overall'];
+  for (const crit of crits) {
+    $('preference').append(makePrefRow(crit));
   }
+
   $('scrubber').value = '0';
   $('timecode').textContent = '0.0s / 0.0s';
-  $('next').textContent = index === questions.length - 1 ? 'Finish / 完成并生成提交页' : 'Next / 下一题';
+  $('next').textContent = index === questions.length - 1 ? 'Finish / 完成并提交' : 'Next / 下一题';
   updateControls();
+  playAll(true).catch(() => {});
 }
 
 function updateControls() {
-  const groups = new Set(Array.from($('study').querySelectorAll('input[type=radio]')).map(i => i.name));
-  const selectedCount = $('study').querySelectorAll('input[type=radio]:checked').length;
-  $('timer').textContent = 'Watch / 观看: ' + Math.min(watch, 3).toFixed(1) + ' / 3.0 s';
+  const groups = new Set(Array.from($('preference').querySelectorAll('input[type=radio]')).map(i => i.name));
+  const selectedCount = $('preference').querySelectorAll('input[type=radio]:checked').length;
+  $('timer').textContent = 'Watched / 已观看: ' + Math.min(watch, 3).toFixed(1) + ' / 3.0 s';
   $('next').disabled = watch < 3 || selectedCount !== groups.size;
 }
 
@@ -354,28 +487,41 @@ setInterval(() => {
   updateControls();
 }, 100);
 
-$('scrubber').addEventListener('input', e => seekAll(Number(e.target.value)));
-
-async function playAll(restart = false) {
-  const vs = videos();
-  const t = restart || vs.some(v => v.ended) ? 0 : vs[0].currentTime;
-  for (const v of vs) {
-    v.currentTime = t;
-    v.playbackRate = rate;
+$('scrubber').addEventListener('input', e => seekAll(Number(e.target.value), false));
+$('playToggle').onclick = () => {
+  if (playing) {
+    playing = false;
+    videos().forEach(v => v.pause());
+    updatePlayBtn();
+    syncTimelineUi();
+  } else {
+    playAll(false).catch(e => $('error').textContent = e.message);
   }
-  await Promise.all(vs.map(v => v.play()));
-  playing = true;
-  last = performance.now();
-}
-
-$('play').onclick = () => playAll(false).catch(e => $('error').textContent = e.message);
+};
 $('replay').onclick = () => playAll(true).catch(e => $('error').textContent = e.message);
-$('pause').onclick = () => { playing = false; videos().forEach(v => v.pause()); syncTimelineUi(); };
 $('slow').onclick = () => {
   rate = rate === 1 ? 0.5 : 1;
   videos().forEach(v => v.playbackRate = rate);
-  $('slow').textContent = rate === 1 ? 'Slow 0.5× / 慢放' : 'Normal 1× / 正常';
+  $('slow').textContent = rate === 1 ? '0.5×' : '1.0×';
 };
+$('imgModal').onclick = () => { $('imgModal').hidden = true; };
+
+document.addEventListener('keydown', e => {
+  if ($('study').hidden) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' && e.target.type !== 'radio') return;
+  if (tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    $('playToggle').click();
+  } else if (e.key === 'r' || e.key === 'R') {
+    $('replay').click();
+  } else if (e.key === 'Escape' && !$('imgModal').hidden) {
+    $('imgModal').hidden = true;
+  }
+});
+
+$('secContinue').onclick = () => renderActiveQuestion();
 
 $('start').onclick = async () => {
   $('loadErr').textContent = '';
@@ -392,8 +538,16 @@ $('start').onclick = async () => {
     startedIso = new Date().toISOString();
     startedMs = Date.now();
     index = 0;
+    lastBlockSeen = 0;
     answers = [];
-    questions = shuffle(studyConfig.items).map(item => {
+
+    // Randomize within each block while keeping blocks cleanly grouped (1 -> 2 -> 3)
+    const grouped = [];
+    for (const blk of [1, 2, 3]) {
+      const sub = shuffle(studyConfig.items.filter(it => it.b === blk));
+      grouped.push(...sub);
+    }
+    questions = grouped.map(item => {
       const shuffledClips = shuffle(item.v).map((clip, idx) => ({
         label: LABELS[idx],
         k: clip.k,
@@ -401,8 +555,9 @@ $('start').onclick = async () => {
       }));
       return {
         i: item.i,
-        t: item.t,
-        m: item.m || (item.t === 'r' ? 'pose_traj' : 'pair'),
+        b: item.b,
+        c: item.c,
+        m: item.m,
         p: item.p || '',
         pz: item.pz || '',
         imgs: item.imgs || [],
@@ -411,7 +566,6 @@ $('start').onclick = async () => {
       };
     });
     $('welcome').hidden = true;
-    $('study').hidden = false;
     showQuestion();
   } catch (err) {
     $('loadErr').textContent = err.message;
@@ -420,29 +574,27 @@ $('start').onclick = async () => {
 
 $('next').onclick = () => {
   const q = questions[index];
-  const val = name => Number(document.querySelector('input[name="' + name + '"]:checked').value);
+  const val = name => Number($('preference').querySelector('input[name="' + name + '"]:checked').value);
   const watchStr = Math.max(3.0, watch).toFixed(1);
   const clipKeys = q.videos.map(v => v.k).join(',');
-  let scoreToken = '';
-  if (q.t === 'r') {
-    scoreToken = q.videos.map(v => DIMENSIONS.map(([dim]) => String(val(v.label + '-' + dim))).join('')).join('');
-  } else {
-    scoreToken = String(val('preference'));
-  }
-  const token = q.i + ':' + watchStr + ':' + clipKeys + ':' + scoreToken;
+  const scoreToken = q.c === 2
+    ? String(val('pref-naturalness')) + ',' + String(val('pref-fidelity'))
+    : String(val('pref-overall'));
+  answers.push(q.i + ':' + watchStr + ':' + clipKeys + ':' + scoreToken);
   videos().forEach(v => v.pause());
   playing = false;
-  answers.push(token);
+
   if (index + 1 < questions.length) {
     index++;
     showQuestion();
     return;
   }
 
+  document.body.classList.remove('in-study', 'has-refs');
   const submittedIso = new Date().toISOString();
   const durationSec = Math.max(1, Math.round((Date.now() - startedMs) / 1000));
   const bg = $('background').value;
-  const payload = 'v1|' + startedIso + '|' + submittedIso + '|' + answers.join(';');
+  const payload = 'v2|' + startedIso + '|' + submittedIso + '|' + answers.join(';');
   const baseUrl = studyConfig.feishu_form_url;
   const sep = baseUrl.includes('?') ? '&' : '?';
   const prefillUrl = baseUrl
