@@ -5,324 +5,544 @@
     {
       "i": 0,
       "t": "r",
+      "m": "img_pose",
+      "p": "A person performs playing games.",
+      "pz": "一个人正在做玩游戏／体感互动的动作。",
+      "imgs": [
+        "images/image_9ba4ea42d4f6ce03173f.jpg",
+        "images/image_b696a2efb2114189f43a.jpg",
+        "images/image_168b54473069547e6cea.jpg",
+        "images/image_89bfb092e7019295dd4f.jpg",
+        "images/image_eb950e5bb854856bb248.jpg"
+      ],
+      "kft": [
+        0.0,
+        2.45,
+        4.9,
+        7.3,
+        9.75
+      ],
       "v": [
         {
           "k": "gp",
-          "u": "media/clip_06ae10c9a742.mp4"
+          "u": "media/clip_11b9a3aaf941.mp4"
         },
         {
           "k": "gs",
-          "u": "media/clip_ab5ad7ff3be1.mp4"
+          "u": "media/clip_11a35ea59353.mp4"
         },
         {
           "k": "p6",
-          "u": "media/clip_63f67e99d040.mp4"
+          "u": "media/clip_a59c5fa1891b.mp4"
         }
       ]
     },
     {
       "i": 1,
       "t": "p",
+      "m": "pair",
+      "p": "a person, while running quickly, bends down and picks something up.",
+      "pz": "一个人在快速奔跑过程中弯腰捡起地上的物体。",
+      "imgs": [],
+      "kft": [
+        0.0,
+        0.7,
+        1.4,
+        2.15,
+        2.85
+      ],
       "v": [
         {
           "k": "e7",
-          "u": "media/clip_ffda7bd32c8f.mp4"
+          "u": "media/clip_bea6df508148.mp4"
         },
         {
           "k": "rh",
-          "u": "media/clip_21f261fa8a6f.mp4"
+          "u": "media/clip_d5d4b77fd326.mp4"
         }
       ]
     },
     {
       "i": 2,
       "t": "p",
+      "m": "pair",
+      "p": "person takes step down then two steps on the same spot and then big jump dow and half turn to the right",
+      "pz": "一个人向下迈步、原地踏两步，接着向前大跳并向右半转身。",
+      "imgs": [],
+      "kft": [],
       "v": [
         {
           "k": "8h",
-          "u": "media/clip_176617c36342.mp4"
+          "u": "media/clip_b460b5b35a6f.mp4"
         },
         {
           "k": "ac",
-          "u": "media/clip_64e075ad6804.mp4"
+          "u": "media/clip_a8b798ffe382.mp4"
         }
       ]
     },
     {
       "i": 3,
       "t": "r",
+      "m": "pose_traj",
+      "p": "a person lifts up their arm at a 120 degree angle twice and then reverts their arm to the opposite lower part of their body.",
+      "pz": "一个人将手臂抬起约 120 度两次，然后收回至身体另一侧下方。",
+      "imgs": [],
+      "kft": [
+        0.05,
+        0.65,
+        6.35,
+        6.8,
+        7.15
+      ],
       "v": [
         {
           "k": "8k",
-          "u": "media/clip_be30927491cf.mp4"
+          "u": "media/clip_c830065c7c4c.mp4"
         },
         {
           "k": "he",
-          "u": "media/clip_5f7145ade3e0.mp4"
+          "u": "media/clip_9ce6658f8c16.mp4"
         },
         {
           "k": "rk",
-          "u": "media/clip_18798d6f170f.mp4"
+          "u": "media/clip_b826ec9f0507.mp4"
         },
         {
           "k": "yt",
-          "u": "media/clip_f5856934b382.mp4"
+          "u": "media/clip_05e165d52689.mp4"
         }
       ]
     },
     {
       "i": 4,
       "t": "p",
+      "m": "pair_long",
+      "p": "a person takes one step to the left, then takes multiple steps to the right.",
+      "pz": "一个人先向左迈出一步，然后连续向右迈出多步。",
+      "imgs": [],
+      "kft": [
+        8.2,
+        9.75,
+        16.4,
+        17.95
+      ],
       "v": [
         {
           "k": "a9",
-          "u": "media/clip_0dd30e6fca92.mp4"
+          "u": "media/clip_96db7657bb55.mp4"
         },
         {
           "k": "jc",
-          "u": "media/clip_0dd30e6fca92.mp4"
+          "u": "media/clip_96db7657bb55.mp4"
         }
       ]
     },
     {
       "i": 5,
       "t": "r",
+      "m": "pose_traj",
+      "p": "the person is squatting down while raising and then moving their right hand in a circular motion.",
+      "pz": "一个人蹲下的同时举起右手并画圈挥动。",
+      "imgs": [],
+      "kft": [
+        0.05,
+        1.7,
+        1.95,
+        2.9,
+        4.65
+      ],
       "v": [
         {
           "k": "2m",
-          "u": "media/clip_21d75a5d32c7.mp4"
+          "u": "media/clip_6084e917cd94.mp4"
         },
         {
           "k": "4z",
-          "u": "media/clip_40d5acdb61aa.mp4"
+          "u": "media/clip_4a912bc35422.mp4"
         },
         {
           "k": "eu",
-          "u": "media/clip_669a378e6d91.mp4"
+          "u": "media/clip_dba8f7ef9300.mp4"
         },
         {
           "k": "ey",
-          "u": "media/clip_5dca19368332.mp4"
+          "u": "media/clip_50c4b86d71ae.mp4"
         }
       ]
     },
     {
       "i": 6,
       "t": "r",
+      "m": "img_pose",
+      "p": "a person who is jumping around with one leg but alternating the legs every jump",
+      "pz": "一个人单脚跳动，并在每次跳跃时交替换脚。",
+      "imgs": [
+        "images/image_09b8a795ee6de33612f2.png",
+        "images/image_fa7b849baba76c045d48.png",
+        "images/image_d6e61e34850cc1afe19d.png",
+        "images/image_dbf559cebb3185d2687e.png",
+        "images/image_347eec55e1fec68e31ff.png"
+      ],
+      "kft": [
+        0.0,
+        2.45,
+        4.9,
+        7.3,
+        9.75
+      ],
       "v": [
         {
           "k": "8w",
-          "u": "media/clip_9e608fe44694.mp4"
+          "u": "media/clip_d6ce6d53c906.mp4"
         },
         {
           "k": "qq",
-          "u": "media/clip_7425634a0208.mp4"
+          "u": "media/clip_ef414004fe78.mp4"
         },
         {
           "k": "sp",
-          "u": "media/clip_8fbc5f465f09.mp4"
+          "u": "media/clip_90a0b1c424f3.mp4"
         }
       ]
     },
     {
       "i": 7,
       "t": "r",
+      "m": "img_pose",
+      "p": "A person performs dragon sword.",
+      "pz": "一个人正在演练舞剑（龙剑）动作。",
+      "imgs": [
+        "images/image_afdda6deb3dcd6a73e55.jpg",
+        "images/image_214ea3b589d97d8a728b.jpg",
+        "images/image_724f3fc10684ecbc9194.jpg",
+        "images/image_ce4c8c5f6a7bec6ce4c8.jpg",
+        "images/image_d8dec8a0714990282f13.jpg"
+      ],
+      "kft": [
+        0.0,
+        2.45,
+        4.9,
+        7.3,
+        9.75
+      ],
       "v": [
         {
           "k": "5e",
-          "u": "media/clip_5d00ffffd620.mp4"
+          "u": "media/clip_167b3d711e95.mp4"
         },
         {
           "k": "c9",
-          "u": "media/clip_b53b09199012.mp4"
+          "u": "media/clip_f6b946a16d14.mp4"
         },
         {
           "k": "w3",
-          "u": "media/clip_f6a954a37f40.mp4"
+          "u": "media/clip_57cd28d179a0.mp4"
         }
       ]
     },
     {
       "i": 8,
       "t": "r",
+      "m": "pose_traj",
+      "p": "a person quickly walks forward.",
+      "pz": "一个人快速向前行走。",
+      "imgs": [],
+      "kft": [
+        1.6,
+        2.55,
+        2.6,
+        2.65,
+        3.15
+      ],
       "v": [
         {
           "k": "79",
-          "u": "media/clip_9d94a8a7a396.mp4"
+          "u": "media/clip_bdd772e98941.mp4"
         },
         {
           "k": "bf",
-          "u": "media/clip_190652c4b570.mp4"
+          "u": "media/clip_20350809547e.mp4"
         },
         {
           "k": "rm",
-          "u": "media/clip_eeb902347dee.mp4"
+          "u": "media/clip_7cac39b67362.mp4"
         },
         {
           "k": "vy",
-          "u": "media/clip_a7130c87d850.mp4"
+          "u": "media/clip_415d1a8d20bb.mp4"
         }
       ]
     },
     {
       "i": 9,
       "t": "r",
+      "m": "pose_traj",
+      "p": "a person is stumbling forward.",
+      "pz": "一个人踉跄着向前走。",
+      "imgs": [],
+      "kft": [
+        0.6,
+        1.5,
+        1.7,
+        2.2,
+        3.2
+      ],
       "v": [
         {
           "k": "46",
-          "u": "media/clip_c28d11a961af.mp4"
+          "u": "media/clip_5ef6472d1bc5.mp4"
         },
         {
           "k": "ax",
-          "u": "media/clip_2e17687a31c0.mp4"
+          "u": "media/clip_542d86b3118e.mp4"
         },
         {
           "k": "dg",
-          "u": "media/clip_fdaeeb3c6575.mp4"
+          "u": "media/clip_ae89c5549ab7.mp4"
         },
         {
           "k": "ey",
-          "u": "media/clip_d820b27c4fce.mp4"
+          "u": "media/clip_5dac95b2e1e8.mp4"
         }
       ]
     },
     {
       "i": 10,
       "t": "r",
+      "m": "pose_traj",
+      "p": "a person grabs their head as if they are hurt.",
+      "pz": "一个人双手抱头，做出受伤或疼痛的动作。",
+      "imgs": [],
+      "kft": [
+        0.4,
+        3.45,
+        3.95,
+        4.85,
+        5.75
+      ],
       "v": [
         {
           "k": "7z",
-          "u": "media/clip_bbd6ce7e2684.mp4"
+          "u": "media/clip_c48dab71517c.mp4"
         },
         {
           "k": "93",
-          "u": "media/clip_b9f8d24629bb.mp4"
+          "u": "media/clip_9371edbd621b.mp4"
         },
         {
           "k": "9n",
-          "u": "media/clip_284c3015a2b1.mp4"
+          "u": "media/clip_81cd3317c523.mp4"
         },
         {
           "k": "a2",
-          "u": "media/clip_784fd63d9c78.mp4"
+          "u": "media/clip_a167975bd30a.mp4"
         }
       ]
     },
     {
       "i": 11,
       "t": "r",
+      "m": "pose_traj",
+      "p": "a person casually walks forwards, turns around, walks back, turns to the right, and backs up a few steps while raising both forearms level with the floor.",
+      "pz": "一个人悠闲地向前走、转身走回、向右转，再向后退几步，同时双手前臂抬起至与地面平行。",
+      "imgs": [],
+      "kft": [
+        0.05,
+        0.5,
+        2.2,
+        6.55,
+        8.55
+      ],
       "v": [
         {
           "k": "az",
-          "u": "media/clip_1615505ce40e.mp4"
+          "u": "media/clip_c302525bf699.mp4"
         },
         {
           "k": "k8",
-          "u": "media/clip_4f5776959a8c.mp4"
+          "u": "media/clip_0a9501e24295.mp4"
         },
         {
           "k": "ne",
-          "u": "media/clip_8438db0d3d7c.mp4"
+          "u": "media/clip_0b44f7567678.mp4"
         },
         {
           "k": "t2",
-          "u": "media/clip_73a1f0ad99fa.mp4"
+          "u": "media/clip_c42be599c6ec.mp4"
         }
       ]
     },
     {
       "i": 12,
       "t": "p",
+      "m": "pair",
+      "p": "a person takes one step to the left, then takes multiple steps to the right.",
+      "pz": "一个人先向左迈出一步，然后连续向右迈出多步。",
+      "imgs": [],
+      "kft": [
+        0.0,
+        2.45,
+        4.9,
+        7.3,
+        9.75
+      ],
       "v": [
         {
           "k": "cw",
-          "u": "media/clip_df3807d9bf78.mp4"
+          "u": "media/clip_8c46ceaefab0.mp4"
         },
         {
           "k": "wn",
-          "u": "media/clip_4d93e40b501c.mp4"
+          "u": "media/clip_2e58bfbf4e58.mp4"
         }
       ]
     },
     {
       "i": 13,
       "t": "r",
+      "m": "img_pose",
+      "p": "a person lifts and spins around their right leg then lifts and spins around their left.",
+      "pz": "一个人先抬腿绕右腿旋转，再抬腿绕左腿旋转。",
+      "imgs": [
+        "images/image_57a15fb526aaa0c5cbd2.png",
+        "images/image_9fb44ceef52097a0f588.png",
+        "images/image_fa956dfe1c81f6dfca49.png",
+        "images/image_ddca54b2d4de76b839f5.png",
+        "images/image_360bd79f1ea91b6c0575.png"
+      ],
+      "kft": [
+        0.0,
+        2.45,
+        4.9,
+        7.3,
+        9.75
+      ],
       "v": [
         {
           "k": "cj",
-          "u": "media/clip_d0523ad99a85.mp4"
+          "u": "media/clip_dcfa8261421c.mp4"
         },
         {
           "k": "ta",
-          "u": "media/clip_aa8e4eac3c41.mp4"
+          "u": "media/clip_6a1af78e973c.mp4"
         },
         {
           "k": "yg",
-          "u": "media/clip_1ab3539ec23c.mp4"
+          "u": "media/clip_82df03d59942.mp4"
         }
       ]
     },
     {
       "i": 14,
       "t": "r",
+      "m": "img_pose",
+      "p": "a person runs and then jumps",
+      "pz": "一个人先奔跑随后起跳。",
+      "imgs": [
+        "images/image_8196b4ca40ca5e369002.png",
+        "images/image_498a2a55fe4b1ac8495e.png",
+        "images/image_ad9f2c31348a467e8937.png",
+        "images/image_89661d09fdbcb368e2dd.png",
+        "images/image_a09049f3d780be6e92f7.png"
+      ],
+      "kft": [
+        0.0,
+        0.85,
+        1.7,
+        2.5,
+        3.35
+      ],
       "v": [
         {
           "k": "da",
-          "u": "media/clip_204d89a32eec.mp4"
+          "u": "media/clip_0a90aa574354.mp4"
         },
         {
           "k": "du",
-          "u": "media/clip_0d209c4ab3de.mp4"
+          "u": "media/clip_42d8903ecba6.mp4"
         },
         {
           "k": "qf",
-          "u": "media/clip_e040a3f6df8b.mp4"
+          "u": "media/clip_77f8f1906dec.mp4"
         }
       ]
     },
     {
       "i": 15,
       "t": "r",
+      "m": "img_pose",
+      "p": "person stands and raises right leg, then proceeds to kick into the air towards the right. person then pivots their torso tot he right, raising their left leg and kicking to the right. then comes back to stand center",
+      "pz": "一个人站立并抬起右腿向右侧踢出，随后躯干向右转身，再抬左腿向右侧踢出，最后回到中间站立。",
+      "imgs": [
+        "images/image_abae93346e2ecf2cccdd.png",
+        "images/image_fb0e83a46a2c1e968ccf.png",
+        "images/image_290c98936f8833f7709b.png",
+        "images/image_3d2b1f4ea6d6c26c748d.png",
+        "images/image_86fc13a7bfa10f7e7df8.png"
+      ],
+      "kft": [
+        0.0,
+        1.1,
+        2.15,
+        3.2,
+        4.3
+      ],
       "v": [
         {
           "k": "37",
-          "u": "media/clip_a3fcc5d36a1c.mp4"
+          "u": "media/clip_bbc36627a738.mp4"
         },
         {
           "k": "3z",
-          "u": "media/clip_a4944337704e.mp4"
+          "u": "media/clip_1502417cd54e.mp4"
         },
         {
           "k": "sz",
-          "u": "media/clip_96b94685c0de.mp4"
+          "u": "media/clip_e45bb8415e26.mp4"
         }
       ]
     },
     {
       "i": 16,
       "t": "p",
+      "m": "pair",
+      "p": "a person takes wide steps as if walking around something.",
+      "pz": "一个人迈着大步，仿佛在绕过某个物体行走。",
+      "imgs": [],
+      "kft": [],
       "v": [
         {
           "k": "57",
-          "u": "media/clip_ef448e0ca560.mp4"
+          "u": "media/clip_4f39f8b0d585.mp4"
         },
         {
           "k": "vu",
-          "u": "media/clip_ed2f4b1f57d7.mp4"
+          "u": "media/clip_67d880cea518.mp4"
         }
       ]
     },
     {
       "i": 17,
       "t": "p",
+      "m": "pair_long",
+      "p": "a person takes one step to the left, then takes multiple steps to the right.",
+      "pz": "一个人先向左迈出一步，然后连续向右迈出多步。",
+      "imgs": [],
+      "kft": [
+        8.2,
+        9.75,
+        16.4,
+        17.95
+      ],
       "v": [
         {
           "k": "4f",
-          "u": "media/clip_6baf883078b4.mp4"
+          "u": "media/clip_cbc95da0bd54.mp4"
         },
         {
           "k": "xw",
-          "u": "media/clip_040d843d65f9.mp4"
+          "u": "media/clip_7d50f9c0d3f2.mp4"
         }
       ]
     }

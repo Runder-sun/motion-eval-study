@@ -7,19 +7,24 @@
   <style>
     :root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#17313a;background:#f2f5f3}
     *{box-sizing:border-box}
-    main{max-width:1160px;margin:auto;padding:24px 16px}
+    main{max-width:1180px;margin:auto;padding:24px 16px}
     header{border-bottom:1px solid #cad6d1;margin-bottom:20px;padding-bottom:10px}
-    h1{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.2;margin:6px 0 0}
-    h2{font-size:1.2rem;margin-top:0}
+    h1{font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.2;margin:6px 0 0}
+    h2{font-size:1.15rem;margin-top:0}
     small{color:#49656a;letter-spacing:.04em}
     section,.tile{background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:18px}
     #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    video{width:100%;display:block;background:#e5ece9;border-radius:6px}
-    button,select,a.btn{font:inherit;padding:10px 15px;border:1px solid #9ab4ad;border-radius:8px;background:#fff;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    video{width:100%;display:block;background:#ffffff;border:1px solid #e3ebe7;border-radius:8px}
+    button,select,a.btn{font:inherit;padding:8px 14px;border:1px solid #9ab4ad;border-radius:8px;background:#fff;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
     button,a.btn{cursor:pointer}
     button.primary,a.btn.primary{background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
+    button.chip{padding:4px 10px;font-size:.82rem;border-radius:999px;background:#f4faf8;border-color:#9fc9be}
+    button.chip:hover{background:#e2f3ee;border-color:#075b55}
     button:disabled{opacity:.45;cursor:not-allowed}
-    .controls,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+    .controls,.actions,.jump-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+    .scrubber-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:8px 12px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px}
+    .scrubber-row input[type=range]{flex:1;accent-color:#075b55;cursor:pointer}
+    .timecode{font:600 .85rem ui-monospace,monospace;color:#27444c;min-width:96px;text-align:right}
     .scale{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
     fieldset{border:0;padding:0;margin:12px 0}
     legend{font-weight:600;font-size:.95rem}
@@ -28,9 +33,24 @@
     footer{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
     progress{width:100%;height:12px;accent-color:#075b55;margin-bottom:10px}
     .notice{background:#f4faf8;border:1px solid #bfe0d8;border-radius:8px;padding:12px 14px;margin:12px 0}
+    .prompt-card{background:#f5faf8;border-left:4px solid #075b55;border-radius:8px;padding:12px 14px;margin:10px 0}
+    .prompt-en{font-weight:700;font-size:1.03rem;color:#112930}
+    .prompt-zh{color:#35565d;margin-top:3px;font-size:.96rem}
+    .legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;font-size:.84rem}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#f4f7f6;border:1px solid #d6e2dd}
+    .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+    .dot-green{background:#0a8f61}.dot-amber{background:#d97706}.dot-violet{background:#6d28d9}
+    .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .guide-item{background:#f8fbfa;border:1px solid #dce8e3;border-radius:8px;padding:10px 12px;font-size:.92rem}
+    .ref-wrap{margin:10px 0 14px;padding:12px;background:#f8fbfa;border:1px solid #d5e1dc;border-radius:10px}
+    .ref-title{font-weight:700;font-size:.93rem;margin-bottom:8px;color:#17313a}
+    .ref-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .ref-card{background:#fff;border:1px solid #dbe6e2;border-radius:6px;padding:4px;text-align:center}
+    .ref-card img{width:100%;height:118px;object-fit:contain;display:block;border-radius:4px;background:#fafbfa}
+    .ref-card span{display:block;font-size:.76rem;color:#49656a;margin-top:3px}
     textarea.codebox{width:100%;min-height:84px;font:12px/1.4 ui-monospace,monospace;padding:10px;border:1px solid #cbd9d3;border-radius:8px;background:#f8fbfa;color:#27444c}
     [hidden]{display:none!important}
-    @media(max-width:640px){#grid{grid-template-columns:1fr}section,.tile{padding:12px}}
+    @media(max-width:720px){#grid,.guide-grid{grid-template-columns:1fr}.ref-grid{grid-template-columns:repeat(3,minmax(0,1fr))}section,.tile{padding:12px}}
   </style>
 </head>
 <body>
@@ -42,10 +62,18 @@
 
   <section id="welcome">
     <h2>Welcome / 欢迎参与</h2>
-    <p>Compare anonymous 3D human motion clips and rate what you actually see. All clips are randomized and anonymized; participation is voluntary and no name or personal identity is required. Expected duration: ~5–8 minutes (18 questions).</p>
-    <p>请比较匿名 3D 人体动作视频并根据真实观感打分。所有视频顺序与标签均已随机匿名处理，无需填写姓名，全程约 5–8 分钟（共 18 题）。</p>
+    <p>Compare anonymous 3D human motion clips generated for the same text prompt (and reference images on visual tasks), then rate what you actually see. All clips are randomized and anonymized; participation is voluntary and no identity is required (~6–10 minutes, 18 questions).</p>
+    <p>请根据每题给定的<strong>动作文字描述</strong>（以及部分题目提供的<strong>5 张参考图片</strong>），对比匿名 3D 人体动作视频并打分。所有方法顺序已随机匿名处理，无需登录或姓名，全程约 6–10 分钟（共 18 题）。</p>
+
+    <div class="guide-grid">
+      <div class="guide-item"><span class="dot dot-green"></span> <strong>Green Path &amp; Rings / 绿色地面轨迹与圆环</strong><br>Target walking path &amp; key positions on the floor.<br>人物在地面上应沿绿色路径移动并经过关键圆环。</div>
+      <div class="guide-item"><span class="dot dot-amber"></span> <strong>Orange Pose &amp; Badge / 橙色目标骨架与左上角标签</strong><br>Shows the target pose for that moment (<code>TARGET POSE</code>). Judge both pose match and smooth transition without snapping.<br>关键时刻会出现半透明橙色目标姿势及「TARGET POSE」角标，请判断人物是否摆出相近姿势且过渡自然、无突然瞬移。</div>
+      <div class="guide-item"><strong>🖼️ Reference Images / 上方参考图（部分题目）</strong><br>5 chronological pose snapshots (some synthetic views use black occlusion boxes).<br>部分题目上方会展示 5 张按时间排列的参考图，请判断动作是否还原了这些姿势。</div>
+      <div class="guide-item"><span class="dot dot-violet"></span> <strong>Purple Transition Seam / 紫色衔接点（长视频）</strong><br>Marks stitch points (<code>TRANSITION SEAM</code>) in long sequences—judge smoothness across seams.<br>长视频中的紫色圆环与「TRANSITION SEAM」标示分段衔接处，请重点观察过渡是否流畅。</div>
+    </div>
+
     <p>
-      <label>Background / 背景：
+      <label>Background / 研究背景：
         <select id="background">
           <option value="">Select / 请选择</option>
           <option value="motion">Motion / Graphics Researcher（动作或图形研究者）</option>
@@ -62,13 +90,28 @@
   <section id="study" hidden>
     <progress id="progress"></progress>
     <h2 id="position"></h2>
+    <div id="promptBox" class="prompt-card"></div>
+    <div id="refWrap" class="ref-wrap" hidden>
+      <div class="ref-title">Reference Keyframe Images (chronological) / 按时间顺序的关键参考图</div>
+      <div id="refGrid" class="ref-grid"></div>
+    </div>
     <p id="instructions"></p>
+    <div class="legend-bar">
+      <span class="pill"><span class="dot dot-green"></span> Green path: target trajectory / 绿色轨迹：目标路径</span>
+      <span class="pill"><span class="dot dot-amber"></span> Orange skeleton + badge: target pose at keyframe / 橙色骨架与角标：关键帧目标姿势</span>
+      <span class="pill" id="seamLegend" hidden><span class="dot dot-violet"></span> Purple ring + badge: segment seam / 紫色圆环与角标：拼接衔接处</span>
+    </div>
     <div class="controls">
-      <button id="play">Play All / 全部播放</button>
+      <button id="play" class="primary">Play All / 全部播放</button>
       <button id="pause">Pause / 暂停</button>
       <button id="replay">Replay / 重播</button>
       <button id="slow">Slow 0.5× / 慢放</button>
     </div>
+    <div class="scrubber-row">
+      <input type="range" id="scrubber" min="0" max="1" step="0.01" value="0" aria-label="Synchronized timeline">
+      <span id="timecode" class="timecode">0.0s / 0.0s</span>
+    </div>
+    <div id="jumpBar" class="jump-bar" hidden></div>
     <div id="grid"></div>
     <div id="preference"></div>
     <footer>
@@ -105,6 +148,13 @@ const DIMENSIONS = [
   ['trajectory', 'Trajectory adherence / 轨迹贴合度'],
   ['overall', 'Overall quality / 整体质量']
 ];
+
+const INSTRUCTIONS = {
+  pose_traj: 'Rate each clip (1–5). Judge whether the motion matches the prompt, follows the green path, hits the orange TARGET POSE cleanly, and moves smoothly without sudden snaps. / 请为每段视频打 1–5 分：重点观察动作是否符合文本描述、沿绿色轨迹行走、贴合橙色目标姿势，且衔接流畅无突然抽搐。',
+  img_pose: 'Rate each clip (1–5). Judge how well the motion matches the prompt and the 5 reference images above while staying smooth and natural. / 请为每段视频打 1–5 分：重点观察动作是否准确还原文本及上方 5 张参考图中的姿势，且自然流畅无抖动。',
+  pair_long: 'Compare Clip A vs Clip B on this long sequence, focusing closely on the purple TRANSITION SEAM intervals. If both look nearly identical, choose Tie. / 请对比 A 与 B 两段长动作，重点关注紫色「TRANSITION SEAM」拼接处过渡是否顺滑（若两段几乎看不出差异，请选择 Tie）。',
+  pair: 'Compare Clip A vs Clip B overall (motion quality, prompt & target adherence). If both look nearly identical, choose Tie. / 请对比 A 与 B 的整体动作自然度与描述贴合度（若两段几乎一致，请选择 Tie）。'
+};
 
 let studyConfig = null;
 let pid = '';
@@ -154,6 +204,29 @@ function makeScale(name, options) {
   return div;
 }
 
+function seekAll(targetSec) {
+  playing = false;
+  for (const v of videos()) {
+    v.pause();
+    if (Number.isFinite(v.duration) && v.duration > 0) {
+      v.currentTime = Math.max(0, Math.min(v.duration - 0.01, targetSec));
+    } else {
+      v.currentTime = Math.max(0, targetSec);
+    }
+  }
+  syncTimelineUi();
+}
+
+function syncTimelineUi() {
+  const vs = videos();
+  if (!vs.length) return;
+  const dur = Number.isFinite(vs[0].duration) && vs[0].duration > 0 ? vs[0].duration : 0;
+  const cur = Number.isFinite(vs[0].currentTime) ? vs[0].currentTime : 0;
+  $('scrubber').max = dur > 0 ? dur.toFixed(2) : '1';
+  $('scrubber').value = String(Math.min(cur, dur || 1));
+  $('timecode').textContent = cur.toFixed(1) + 's / ' + dur.toFixed(1) + 's';
+}
+
 function showQuestion() {
   playing = false;
   watch = 0;
@@ -167,9 +240,55 @@ function showQuestion() {
   $('preference').replaceChildren();
   $('error').textContent = '';
 
-  $('instructions').textContent = q.t === 'r'
-    ? 'Rate each clip from 1 (poor) to 5 (excellent). Green curve: target path; faint poses: targets. / 为每段视频按 1（差）至 5（优秀）评分。绿色曲线为目标轨迹，淡色姿态为目标关键帧。'
-    : 'Which clip has better motion quality? / 哪个视频的动作质量更好？';
+  $('promptBox').replaceChildren();
+  const pe = document.createElement('div');
+  pe.className = 'prompt-en';
+  pe.textContent = 'Prompt: “' + q.p + '”';
+  const pz = document.createElement('div');
+  pz.className = 'prompt-zh';
+  pz.textContent = '动作描述：' + q.pz;
+  $('promptBox').append(pe, pz);
+
+  if (q.imgs && q.imgs.length) {
+    $('refWrap').hidden = false;
+    $('refGrid').replaceChildren();
+    q.imgs.forEach((src, i) => {
+      const card = document.createElement('div');
+      card.className = 'ref-card';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Reference pose ' + (i + 1);
+      const cap = document.createElement('span');
+      const tHint = q.kft && q.kft[i] !== undefined ? ' (' + q.kft[i].toFixed(1) + 's)' : '';
+      cap.textContent = 'Pose ' + (i + 1) + tHint;
+      card.append(img, cap);
+      $('refGrid').append(card);
+    });
+  } else {
+    $('refWrap').hidden = true;
+    $('refGrid').replaceChildren();
+  }
+
+  $('seamLegend').hidden = q.m !== 'pair_long';
+  $('instructions').textContent = INSTRUCTIONS[q.m] || INSTRUCTIONS.pair;
+
+  $('jumpBar').replaceChildren();
+  if (q.kft && q.kft.length) {
+    $('jumpBar').hidden = false;
+    const lbl = document.createElement('small');
+    lbl.textContent = q.m === 'pair_long' ? 'Jump to seam / 跳转衔接处：' : 'Jump to target pose / 跳转关键帧：';
+    $('jumpBar').append(lbl);
+    q.kft.forEach((tSec, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = (q.m === 'pair_long' ? 'Seam ' : 'KF ') + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
+      btn.onclick = () => seekAll(tSec);
+      $('jumpBar').append(btn);
+    });
+  } else {
+    $('jumpBar').hidden = true;
+  }
 
   for (const entry of q.videos) {
     const tile = document.createElement('article');
@@ -181,6 +300,7 @@ function showQuestion() {
     v.preload = 'auto';
     v.muted = true;
     v.playsInline = true;
+    v.addEventListener('loadedmetadata', syncTimelineUi);
     v.addEventListener('ended', () => {
       if (videos().every(x => x.ended)) playing = false;
     });
@@ -205,6 +325,8 @@ function showQuestion() {
       [2, 'Strongly B / 明显更好 B']
     ]));
   }
+  $('scrubber').value = '0';
+  $('timecode').textContent = '0.0s / 0.0s';
   $('next').textContent = index === questions.length - 1 ? 'Finish / 完成并生成提交页' : 'Next / 下一题';
   updateControls();
 }
@@ -226,10 +348,13 @@ setInterval(() => {
         v.currentTime = vs[0].currentTime;
       }
     }
+    syncTimelineUi();
   }
   last = t;
   updateControls();
 }, 100);
+
+$('scrubber').addEventListener('input', e => seekAll(Number(e.target.value)));
 
 async function playAll(restart = false) {
   const vs = videos();
@@ -245,7 +370,7 @@ async function playAll(restart = false) {
 
 $('play').onclick = () => playAll(false).catch(e => $('error').textContent = e.message);
 $('replay').onclick = () => playAll(true).catch(e => $('error').textContent = e.message);
-$('pause').onclick = () => { playing = false; videos().forEach(v => v.pause()); };
+$('pause').onclick = () => { playing = false; videos().forEach(v => v.pause()); syncTimelineUi(); };
 $('slow').onclick = () => {
   rate = rate === 1 ? 0.5 : 1;
   videos().forEach(v => v.playbackRate = rate);
@@ -274,7 +399,16 @@ $('start').onclick = async () => {
         k: clip.k,
         u: clip.u
       }));
-      return { i: item.i, t: item.t, videos: shuffledClips };
+      return {
+        i: item.i,
+        t: item.t,
+        m: item.m || (item.t === 'r' ? 'pose_traj' : 'pair'),
+        p: item.p || '',
+        pz: item.pz || '',
+        imgs: item.imgs || [],
+        kft: item.kft || [],
+        videos: shuffledClips
+      };
     });
     $('welcome').hidden = true;
     $('study').hidden = false;
