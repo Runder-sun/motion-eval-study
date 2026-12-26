@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Motion Perception Study / 动作感知盲测研究</title>
+  <title>Motion Perception Study / 动作感知双盲对比实验</title>
   <style>
     :root{font:15px/1.45 system-ui,-apple-system,sans-serif;color:#17313a;background:#f2f5f3}
     *{box-sizing:border-box}
@@ -28,7 +28,7 @@
     .legend-inline{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem}
     .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#f4f7f6;border:1px solid #d6e2dd;white-space:nowrap}
     .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-    .dot-green{background:#0a8f61}.dot-amber{background:#d97706}.dot-violet{background:#6d28d9}
+    .dot-green{background:#0a8f61}.dot-amber{background:#d97706}.dot-blue{background:#2563eb}
     .context-row{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
     .prompt-card{flex:1;background:#f5faf8;border-left:4px solid #075b55;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
     .prompt-en{font-weight:700;font-size:.95rem;color:#112930;line-height:1.3}
@@ -37,7 +37,7 @@
     .ref-title{font-weight:700;font-size:.76rem;color:#35565d;margin-bottom:4px;display:flex;justify-content:space-between}
     .ref-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
     .ref-card{background:#fff;border:1px solid #dbe6e2;border-radius:5px;padding:2px;text-align:center;cursor:zoom-in}
-    .ref-card img{width:100%;height:70px;object-fit:contain;display:block;border-radius:3px;background:#fafbfa}
+    .ref-card img{width:100%;height:72px;object-fit:contain;display:block;border-radius:3px;background:#fafbfa}
     .ref-card span{display:block;font-size:.69rem;color:#49656a;line-height:1.2;margin-top:1px}
     .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 10px;background:#f7faf9;border:1px solid #d9e6e1;border-radius:8px;margin-bottom:7px}
     .toolbar button{padding:5px 10px;font-size:.82rem}
@@ -53,7 +53,7 @@
     .pref-hint{font-size:.76rem;color:#49656a;margin-bottom:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
     .pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0}
     .pref-row + .pref-row{border-top:1px dashed #d7e3de;margin-top:2px;padding-top:5px}
-    .pref-label{font-weight:600;font-size:.83rem;width:300px;flex-shrink:0}
+    .pref-label{font-weight:600;font-size:.83rem;width:320px;flex-shrink:0}
     .pref-label small{display:block;font-weight:400;font-size:.72rem;color:#49656a;line-height:1.25}
     .scale{display:flex;flex:1;gap:6px;justify-content:flex-end}
     .scale label{flex:1;min-width:0;text-align:center;border:1px solid #c9d9d3;background:#fff;border-radius:7px;padding:4px 5px;font-size:.76rem;line-height:1.2;cursor:pointer;user-select:none;transition:all .12s;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -61,8 +61,8 @@
     .scale label:has(input:checked){background:#075b55;color:#fff;border-color:#075b55;font-weight:600}
     .scale input{position:absolute;opacity:0;pointer-events:none}
     footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px}
-    .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-    .guide-item{background:#f8fbfa;border:1px solid #dce8e3;border-radius:8px;padding:10px 12px;font-size:.9rem}
+    .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+    .guide-item{background:#f8fbfa;border:1px solid #dce8e3;border-radius:8px;padding:10px 12px;font-size:.88rem}
     .notice{background:#f4faf8;border:1px solid #bfe0d8;border-radius:8px;padding:12px 14px;margin:12px 0}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
     textarea.codebox{width:100%;min-height:84px;font:12px/1.4 ui-monospace,monospace;padding:10px;border:1px solid #cbd9d3;border-radius:8px;background:#f8fbfa;color:#27444c}
@@ -73,10 +73,11 @@
       .context-row,.pref-row{flex-direction:column;align-items:stretch}
       .pref-label{width:auto;min-width:0}
       .scale{justify-content:stretch}
+      .guide-grid{grid-template-columns:1fr}
       .tile video,body.has-refs .tile video{height:auto;width:100%;max-height:42vh}
     }
     @media(max-width:640px){
-      #grid,.guide-grid{grid-template-columns:1fr}
+      #grid{grid-template-columns:1fr}
       .ref-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .scale{flex-wrap:wrap}
     }
@@ -85,20 +86,19 @@
 <body>
 <main>
   <header>
-    <small>RESEARCH STUDY / 学术盲测</small>
-    <h1>Motion Perception Study / 动作感知 A/B 对比实验</h1>
+    <small>RESEARCH STUDY / 双盲学术感知实验</small>
+    <h1>Motion Perception Study / 动作控制 A/B 双盲对比实验</h1>
   </header>
 
   <section id="welcome" class="card">
     <h2>Welcome / 欢迎参与</h2>
-    <p>This study uses a simple <strong>side-by-side A/B comparison</strong> (17 quick pairs across 3 short sections, ~4–5 minutes). For each pair, watch Clip A and Clip B side-by-side and choose which motion looks better. No identity or login is required.</p>
-    <p>本盲测采用简洁的<strong>左右视频两两对比（A/B 偏好选择）</strong>，共 3 个小节、17 题，全程仅需约 4–5 分钟。每题只需同时观看左右两段视频并选出表现更好的一方，无需登录或填写个人身份信息。</p>
+    <p>This study uses a <strong>side-by-side A/B comparison</strong> (18 pairs across 3 short sections, ~5 minutes). For each pair, watch Clip A and Clip B simultaneously and indicate your preference on each criterion. Completely anonymous; no login required.</p>
+    <p>本双盲实验包含 3 个小节共 18 道<strong>左右视频 A/B 对比题</strong>（全程约 5 分钟）。每题请同时观看 Clip A 与 Clip B 并按维度打分，完全匿名，无需登录。</p>
 
     <div class="guide-grid">
-      <div class="guide-item"><span class="dot dot-green"></span> <strong>Green Path &amp; Rings / 绿色地面轨迹与圆环</strong><br>Target path &amp; checkpoints on the floor.<br>人物应沿绿色轨迹移动并经过关键圆环。</div>
-      <div class="guide-item"><span class="dot dot-amber"></span> <strong>Orange Pose &amp; Badge / 橙色目标骨架与角标</strong><br>Shows the target pose (<code>TARGET POSE</code>) at key moments—compare pose match and smooth transition without sudden snapping.<br>关键时刻会出现橙色目标姿势及「TARGET POSE」角标，请判断动作是否贴合且自然无突变。</div>
-      <div class="guide-item"><strong>🖼️ Reference Images / 参考姿势图（第 2 节）</strong><br>5 chronological target snapshots (some synthetic views contain black occlusion boxes). Click any thumbnail to zoom.<br>第 2 节上方展示 5 张按时间排列的参考图（点击可放大）。</div>
-      <div class="guide-item"><span class="dot dot-violet"></span> <strong>Purple Transition Seam / 紫色衔接处（第 3 节长视频）</strong><br>Marks stitch points (<code>TRANSITION SEAM</code>). Use the Seam jump buttons to inspect transitions directly.<br>标示长动作分段衔接位置，可点击快捷按钮直接跳到衔接处对比。</div>
+      <div class="guide-item"><span class="dot dot-green"></span> <strong>Section 1 · Sparse Smoothness / 稀疏平滑与防突变</strong><br>Judge whether the character follows the green floor path and orange <code>TARGET POSE</code> smoothly without sudden snapping or foot sliding.</div>
+      <div class="guide-item"><span class="dot dot-amber"></span> <strong>Section 2 · Viewpoint &amp; Occlusion / 强视角遮挡与骨架合理性</strong><br>5 reference views include back views and occluders. Judge whether limb proportions stay rigid and natural while matching the poses.</div>
+      <div class="guide-item"><span class="dot dot-blue"></span> <strong>Section 3 · Real Photos / 真实图像驱动与自然度</strong><br>5 real-world snapshots guide the character. Judge natural facing direction, smooth motion, and faithful pose matching.</div>
     </div>
 
     <p>
@@ -130,8 +130,8 @@
       <progress id="progress"></progress>
       <div class="legend-inline">
         <span class="pill"><span class="dot dot-green"></span> Path / 轨迹</span>
-        <span class="pill"><span class="dot dot-amber"></span> TARGET POSE / 目标姿态</span>
-        <span id="seamLegend" class="pill" hidden><span class="dot dot-violet"></span> TRANSITION SEAM / 衔接处</span>
+        <span class="pill"><span class="dot dot-amber"></span> TARGET POSE / 关键帧姿态</span>
+        <span id="refLegend" class="pill" hidden><span class="dot dot-blue"></span> Reference Views / 参考图</span>
       </div>
     </div>
 
@@ -173,19 +173,16 @@
   </section>
 
   <section id="done" class="card" hidden>
-    <h2>Almost Done / 最后一步：提交至飞书</h2>
-    <div class="notice">
-      <p><strong>请点击下方按钮打开已自动预填数据的飞书匿名表单，直接点击表单底部的「提交」即可完成上传（无需登录飞书，无需修改已填字段）。</strong></p>
-      <p>Click the button below to open the pre-filled Feishu anonymous form and press Submit at the bottom (no login required).</p>
-    </div>
+    <h2>Study Completed / 实验已完成</h2>
+    <div id="submitNotice" class="notice"></div>
     <div class="actions">
-      <a id="feishuBtn" class="btn primary" target="_blank" rel="noopener noreferrer">Submit via Feishu Form / 打开飞书表单完成提交（已自动填好，无需登录）</a>
-      <button id="copyBtn" type="button">Copy Result Code / 复制结果代码</button>
-      <button id="downloadBtn" type="button">Download JSON Backup / 下载备份文件</button>
+      <a id="formBtn" class="btn primary" target="_blank" rel="noopener noreferrer" hidden>Submit Form / 打开提交表单</a>
+      <button id="copyBtn" type="button" class="primary">Copy Result Code / 复制结果代码</button>
+      <button id="downloadBtn" type="button">Download JSON Backup / 下载本地结果文件</button>
     </div>
     <p id="copyMsg" style="color:#075b55;font-weight:600"></p>
-    <details>
-      <summary>View encoded anonymous payload / 查看匿名编码结果（备用）</summary>
+    <details open>
+      <summary>Encoded anonymous payload / 匿名编码结果</summary>
       <textarea id="payloadBox" class="codebox" readonly></textarea>
     </details>
   </section>
@@ -209,28 +206,29 @@ const SCALE_OPTS = [
 const BLOCK_INFO = {
   1: {
     badge: 'SECTION 1 OF 3 · 6 PAIRS',
-    title: 'Section 1: Text + Path & Keyframe Pose Control / 第 1 节：轨迹与目标姿态控制',
-    en: 'Watch Clip A and Clip B side by side. Judge which character moves more naturally without snapping, and follows the prompt, green path, and orange TARGET POSE better.',
-    zh: '请左右对比两段视频：主要比较哪一段动作更自然流畅（关键帧不突变、不脚滑），以及哪一段更符合文字描述、绿色轨迹与橙色目标姿态。'
+    title: 'Section 1: Clean Sparse Keyframe Smoothness & Anti-Snapping / 第 1 节：干净稀疏关键帧平滑与去突变',
+    en: 'Compare Clip A and Clip B side by side. Judge which character moves more smoothly across sparse keyframes (no abrupt snapping, jitter, or foot sliding) while following the path and target poses.',
+    zh: '请左右对比两段视频：判断哪一段在经过稀疏关键帧时更平滑自然（无突然抽搐/瞬移、无明显滑步），同时更准确贴合地面轨迹与目标姿态。'
   },
   2: {
     badge: 'SECTION 2 OF 3 · 6 PAIRS',
-    title: 'Section 2: Reference Image Guided Motion / 第 2 节：参考图像驱动动作',
-    en: 'Each question displays 5 chronological reference images above the videos. Judge which clip stays smoother while better matching those 5 poses and the text prompt.',
-    zh: '本节每题上方会给出 5 张按时间排列的参考图。请对比哪段视频更平滑自然，同时动作姿势更还原上方 5 张参考图与文字描述。'
+    title: 'Section 2: Strong Viewpoint & Occlusion Robustness / 第 2 节：强视角、重遮挡与刚性骨长保持',
+    en: 'Each pair shows 5 reference views including back views and occluders. Judge which clip maintains anatomically rigid limb lengths and smooth completion while matching the 5 poses.',
+    zh: '本节参考图包含背向视角与遮挡物。请判断哪段动作四肢骨长比例更稳定、遮挡补全更自然流畅，同时更贴合上方 5 张参考姿态。'
   },
   3: {
-    badge: 'SECTION 3 OF 3 · 5 PAIRS',
-    title: 'Section 3: Motion Stability & Long-Sequence Transitions / 第 3 节：整体稳定性与长动作衔接',
-    en: 'Compare Clip A and Clip B on overall naturalness and seam smoothness. For long clips with purple TRANSITION SEAM badges, use the Seam jump chips to jump directly to transition points.',
-    zh: '最后一节共 5 题，只需对比哪个视频整体更自然合理、无明显坏帧或拼接断层（长视频可点「Seam」按钮直接跳到衔接处对比）。'
+    badge: 'SECTION 3 OF 3 · 6 PAIRS',
+    title: 'Section 3: Real-World RGB Photo Control & Naturalness / 第 3 节：真实图像驱动与自然朝向',
+    en: 'Each pair is guided by 5 real-world photos. Judge which clip looks more natural with consistent facing direction (no spurious 180-degree flips) and better matches the reference photos.',
+    zh: '本节每题由 5 张真实照片引导。请判断哪段视频动作更自然、朝向合理（无突兀误旋转），且姿态更还原真实照片。'
   }
 };
 
 const CRITERIA_INFO = {
-  naturalness: ['Naturalness & Smoothness / 流畅自然度', 'No jitter, sudden snaps, or foot sliding / 无抖动、无突变、无明显滑步'],
-  fidelity: ['Goal & Prompt Fidelity / 目标贴合度', 'Matches prompt, green path & orange pose or ref images / 贴合描述、路径与目标姿势或参考图'],
-  overall: ['Overall Motion Quality / 整体动作质量与衔接', 'Natural motion, prompt match, and smooth seams / 整体自然流畅且衔接顺滑']
+  smoothness: ['Smoothness & Anti-Snapping / 平滑度与防突变', 'No sudden keyframe jumps, jitter, or foot sliding / 关键帧无瞬移突变、无抖动滑步'],
+  anatomy_smooth: ['Anatomical Rigidity & Smoothness / 骨长刚性与流畅度', 'Rigid limb proportions under occlusion, no collapse / 遮挡下骨长不变形、动作流畅'],
+  naturalness: ['Overall Naturalness & Orientation / 整体自然度与朝向', 'Natural motion and consistent facing direction / 动作自然流畅、无突兀误旋转'],
+  fidelity: ['Goal & Reference Fidelity / 目标与参考图贴合度', 'Matches prompt, path, and 5 target poses / 贴合文字描述、轨迹与 5 张参考姿势']
 };
 
 let studyConfig = null;
@@ -323,9 +321,7 @@ function seekAll(targetSec, resumePlay = false) {
   playing = false;
   updatePlayBtn();
   syncTimelineUi();
-  if (resumePlay) {
-    playAll(false).catch(() => {});
-  }
+  if (resumePlay) playAll(false).catch(() => {});
 }
 
 async function playAll(restart = false) {
@@ -367,7 +363,8 @@ function showQuestion() {
 function renderActiveQuestion() {
   const q = questions[index];
   document.body.classList.add('in-study');
-  document.body.classList.toggle('has-refs', Boolean(q.imgs && q.imgs.length));
+  const hasRefs = Boolean(q.imgs && q.imgs.length);
+  document.body.classList.toggle('has-refs', hasRefs);
   $('sectionIntro').hidden = true;
   $('study').hidden = false;
   playing = false;
@@ -392,7 +389,8 @@ function renderActiveQuestion() {
   pz.textContent = '动作描述：' + q.pz;
   $('promptBox').append(pe, pz);
 
-  if (q.imgs && q.imgs.length) {
+  $('refLegend').hidden = !hasRefs;
+  if (hasRefs) {
     $('refWrap').hidden = false;
     $('refGrid').replaceChildren();
     q.imgs.forEach((src, i) => {
@@ -413,12 +411,7 @@ function renderActiveQuestion() {
     $('refGrid').replaceChildren();
   }
 
-  $('seamLegend').hidden = q.m !== 'pair_long';
-  $('taskHint').textContent = q.m === 'pair_long'
-    ? 'Click Seam chips above to play directly across transition points / 点击 Seam 按钮直接定位到衔接处播放'
-    : q.c === 2
-      ? 'Compare Clip A vs Clip B on both dimensions below / 请分别对比两个维度选择倾向'
-      : 'Compare overall motion naturalness and prompt fidelity / 请选择整体表现更好的一方';
+  $('taskHint').textContent = 'Compare Clip A vs Clip B on both dimensions below / 请分别在两个维度上对比 Clip A 与 Clip B';
 
   $('jumpBar').replaceChildren();
   if (q.kft && q.kft.length) {
@@ -427,13 +420,8 @@ function renderActiveQuestion() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
-      if (q.m === 'pair_long') {
-        btn.textContent = 'Seam ' + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
-        btn.onclick = () => seekAll(Math.max(0, tSec - 1.2), true);
-      } else {
-        btn.textContent = 'KF ' + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
-        btn.onclick = () => seekAll(tSec, false);
-      }
+      btn.textContent = 'KF ' + (i + 1) + ' (' + tSec.toFixed(1) + 's)';
+      btn.onclick = () => seekAll(tSec, false);
       $('jumpBar').append(btn);
     });
   } else {
@@ -457,14 +445,13 @@ function renderActiveQuestion() {
     $('grid').append(tile);
   }
 
-  const crits = q.c === 2 ? ['naturalness', 'fidelity'] : ['overall'];
-  for (const crit of crits) {
+  for (const crit of q.crits) {
     $('preference').append(makePrefRow(crit));
   }
 
   $('scrubber').value = '0';
   $('timecode').textContent = '0.0s / 0.0s';
-  $('next').textContent = index === questions.length - 1 ? 'Finish / 完成并提交' : 'Next / 下一题';
+  $('next').textContent = index === questions.length - 1 ? 'Finish / 完成' : 'Next / 下一题';
   updateControls();
   playAll(true).catch(() => {});
 }
@@ -482,9 +469,7 @@ setInterval(() => {
     watch += Math.min((t - last) / 1000, 0.25);
     const vs = videos();
     for (const v of vs.slice(1)) {
-      if (Math.abs(v.currentTime - vs[0].currentTime) > 0.12) {
-        v.currentTime = vs[0].currentTime;
-      }
+      if (Math.abs(v.currentTime - vs[0].currentTime) > 0.12) v.currentTime = vs[0].currentTime;
     }
     syncTimelineUi();
   }
@@ -516,14 +501,9 @@ document.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' && e.target.type !== 'radio') return;
   if (tag === 'SELECT' || tag === 'TEXTAREA') return;
-  if (e.code === 'Space') {
-    e.preventDefault();
-    $('playToggle').click();
-  } else if (e.key === 'r' || e.key === 'R') {
-    $('replay').click();
-  } else if (e.key === 'Escape' && !$('imgModal').hidden) {
-    $('imgModal').hidden = true;
-  }
+  if (e.code === 'Space') { e.preventDefault(); $('playToggle').click(); }
+  else if (e.key === 'r' || e.key === 'R') { $('replay').click(); }
+  else if (e.key === 'Escape' && !$('imgModal').hidden) { $('imgModal').hidden = true; }
 });
 
 $('secContinue').onclick = () => renderActiveQuestion();
@@ -539,37 +519,23 @@ $('start').onclick = async () => {
       if (!resp.ok) throw Error('Failed to load study configuration');
       studyConfig = await resp.json();
     }
-    pid = randomHex(16);
+    pid = 'v8_' + randomHex(16);
     startedIso = new Date().toISOString();
     startedMs = Date.now();
     index = 0;
     lastBlockSeen = 0;
     answers = [];
 
-    // Randomize within each block while keeping blocks cleanly grouped (1 -> 2 -> 3)
     const grouped = [];
     for (const blk of [1, 2, 3]) {
-      const sub = shuffle(studyConfig.items.filter(it => it.b === blk));
-      grouped.push(...sub);
+      grouped.push(...shuffle(studyConfig.items.filter(it => it.b === blk)));
     }
-    questions = grouped.map(item => {
-      const shuffledClips = shuffle(item.v).map((clip, idx) => ({
-        label: LABELS[idx],
-        k: clip.k,
-        u: clip.u
-      }));
-      return {
-        i: item.i,
-        b: item.b,
-        c: item.c,
-        m: item.m,
-        p: item.p || '',
-        pz: item.pz || '',
-        imgs: item.imgs || [],
-        kft: item.kft || [],
-        videos: shuffledClips
-      };
-    });
+    questions = grouped.map(item => ({
+      i: item.i, b: item.b, crits: item.crits, m: item.m,
+      p: item.p || '', pz: item.pz || '',
+      imgs: item.imgs || [], kft: item.kft || [],
+      videos: shuffle(item.v).map((clip, idx) => ({ label: LABELS[idx], k: clip.k, u: clip.u }))
+    }));
     $('welcome').hidden = true;
     showQuestion();
   } catch (err) {
@@ -582,9 +548,7 @@ $('next').onclick = () => {
   const val = name => Number($('preference').querySelector('input[name="' + name + '"]:checked').value);
   const watchStr = Math.max(3.0, watch).toFixed(1);
   const clipKeys = q.videos.map(v => v.k).join(',');
-  const scoreToken = q.c === 2
-    ? String(val('pref-naturalness')) + ',' + String(val('pref-fidelity'))
-    : String(val('pref-overall'));
+  const scoreToken = q.crits.map(c => String(val('pref-' + c))).join(',');
   answers.push(q.i + ':' + watchStr + ':' + clipKeys + ':' + scoreToken);
   videos().forEach(v => v.pause());
   playing = false;
@@ -600,17 +564,33 @@ $('next').onclick = () => {
   const durationSec = Math.max(1, Math.round((Date.now() - startedMs) / 1000));
   const bg = $('background').value;
   const payload = 'v2|' + startedIso + '|' + submittedIso + '|' + answers.join(';');
-  const baseUrl = studyConfig.feishu_form_url;
-  const sep = baseUrl.includes('?') ? '&' : '?';
-  const prefillUrl = baseUrl
-    + sep + 'prefill_ParticipantID=' + encodeURIComponent(pid)
-    + '&prefill_Background=' + encodeURIComponent(bg)
-    + '&prefill_DurationSec=' + encodeURIComponent(String(durationSec))
-    + '&prefill_Payload=' + encodeURIComponent(payload);
-
-  finalExport = { pid, background: bg, duration_sec: durationSec, payload };
-  $('feishuBtn').href = prefillUrl;
+  finalExport = {
+    study_version: studyConfig.study_version || 'tmm-v8-18pair',
+    version: studyConfig.version || 3,
+    pid,
+    background: bg,
+    duration_sec: durationSec,
+    payload
+  };
   $('payloadBox').value = JSON.stringify(finalExport, null, 2);
+
+  if (studyConfig.submission_mode === 'form_url' && studyConfig.form_url) {
+    const sep = studyConfig.form_url.includes('?') ? '&' : '?';
+    $('formBtn').href = studyConfig.form_url
+      + sep + 'prefill_ParticipantID=' + encodeURIComponent(pid)
+      + '&prefill_Background=' + encodeURIComponent(bg)
+      + '&prefill_DurationSec=' + encodeURIComponent(String(durationSec))
+      + '&prefill_Payload=' + encodeURIComponent(payload);
+    $('formBtn').textContent = 'Submit via Form / 打开表单完成匿名提交（已自动预填，无需登录）';
+    $('formBtn').hidden = false;
+    $('copyBtn').classList.remove('primary');
+    $('submitNotice').innerHTML = '<p><strong>请点击下方按钮打开已自动预填数据的匿名表单，直接点击表单底部的「提交」即可完成上传（无需登录，无需修改已填字段）。</strong></p><p>Click the button below to open the pre-filled anonymous form and press Submit at the bottom (no login required).</p>';
+  } else {
+    $('formBtn').hidden = true;
+    $('copyBtn').classList.add('primary');
+    $('submitNotice').innerHTML = '<p><strong>Local Staging Preview Mode / 本地预演模式</strong>: External submission is disabled. Copy or download the JSON backup below.</p>';
+  }
+
   $('study').hidden = true;
   $('done').hidden = false;
 };
